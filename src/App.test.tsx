@@ -69,6 +69,19 @@ describe('playing the game', () => {
     expect(screen.getByText(/^No worries/)).toBeInTheDocument();
   });
 
+  it('pays a reward once, however often the page is reopened', async () => {
+    const { unmount } = render(<App />);
+    await pressAll('Start', 'Skip intro', NEXT_MISSION, 'Yes, why not?');
+    unmount();
+    const second = render(<App />);
+    await pressAll('Continue', 'Continue');
+    second.unmount();
+
+    render(<App />);
+    await press('Continue');
+    expect(screen.getByRole('button', { name: 'Balance: £3,500' })).toBeInTheDocument();
+  });
+
   it('can start afresh instead', async () => {
     const { unmount } = render(<App />);
     await pressAll('Start', 'Skip intro');

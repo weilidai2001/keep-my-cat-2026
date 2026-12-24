@@ -87,7 +87,7 @@ describe('the game rules', () => {
     expect(rules.reduce(outcome, { type: 'leave', to: 'sing' }).sceneId).toBe('lost');
   });
 
-  it('allows going back to choose again without counting a scene twice', () => {
+  it('cuts the journey back when the player goes back to choose again', () => {
     const again = play(
       ...toFirstMission,
       { type: 'leave', to: 'work-yes' },
@@ -98,7 +98,15 @@ describe('the game rules', () => {
       { type: 'openMission' },
     );
     expect(again).toMatchObject({ screen: 'scene', sceneId: 'sing' });
-    expect(again.visited).toEqual(['hello', 'work', 'work-yes', 'sing', 'sing-no']);
+    expect(again.visited).toEqual(['hello', 'work', 'work-yes', 'sing']);
+    expect(rules.balanceOf(again)).toBe(60);
+  });
+
+  it('starts a new game with nothing left of the one before', () => {
+    const old = play(...toFirstMission, { type: 'leave', to: 'work-yes' });
+    const fresh = rules.reduce(old, { type: 'start' });
+    expect(fresh).toEqual({ screen: 'scene', sceneId: 'hello', visited: ['hello'] });
+    expect(rules.balanceOf(fresh)).toBe(0);
   });
 
   it('ignores actions that make no sense where the player is', () => {

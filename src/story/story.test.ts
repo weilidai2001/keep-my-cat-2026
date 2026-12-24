@@ -11,6 +11,9 @@ interface Settled {
   readonly result: 'won' | 'lost' | 'goes on';
 }
 
+/** A scene that only sends the player back to choose again. */
+const sendsBack = (from: SceneId, to: SceneId) => story.scenes[to].next === from;
+
 /** Plays every route through the story and reports what happened after each outcome. */
 function playEveryRoute() {
   const settled: Settled[] = [];
@@ -28,7 +31,7 @@ function playEveryRoute() {
     const scene = story.scenes[sceneId];
     const exits = scene.choices?.map((choice) => choice.to) ?? [scene.next];
     for (const to of exits) {
-      if (to && scene.choices && state.visited.includes(to)) continue; // "Choose again", again.
+      if (to && sendsBack(sceneId, to)) continue;
       const after = rules.reduce(state, to ? { type: 'leave', to } : { type: 'leave' });
       if (scene.reward !== undefined) {
         const result =
@@ -67,7 +70,6 @@ describe('the story', () => {
   });
 
   it('settles every outcome the way the original game did', () => {
-    expect(settled.length).toBeGreaterThan(40);
     for (const { outcome, balance, result } of settled) {
       expect({ outcome, balance, result }).toEqual({
         outcome,
@@ -82,6 +84,22 @@ describe('the story', () => {
     for (const { ending, balance } of endings) {
       expect(balance >= story.goal).toBe(ending === 'won');
     }
+  });
+
+  it('has 17 routes, of which 12 are won and 5 are lost', () => {
+    const count = (id: SceneId) => endings.filter(({ ending }) => ending === id).length;
+    expect({ won: count('won'), lost: count('lost') }).toEqual({ won: 12, lost: 5 });
+    expect(new Set(endings.map(({ route }) => route.join())).size).toBe(17);
+  });
+
+  it.each([
+    ['billy-grandma', 'billy-refuse'],
+    ['bike-ride-plan', 'bike-ride-refuse'],
+  ] as const)('keeps no trace of a refusal at %s', (question, refusal) => {
+    const asked: State = { screen: 'scene', sceneId: question, visited: ['abroad-go', question] };
+    const refused = rules.reduce(asked, { type: 'leave', to: refusal });
+    expect(refused.sceneId).toBe(refusal);
+    expect(rules.reduce(refused, { type: 'leave', to: question })).toEqual(asked);
   });
 
   it('describes every picture', () => {

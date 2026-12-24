@@ -7,7 +7,7 @@ export interface GameState<Id extends string = string> {
   readonly screen: ScreenName;
   /** The scene on show or, on the map, the mission waiting to be opened. */
   readonly sceneId: Id;
-  /** Scenes seen so far, in order, each one once. */
+  /** The way here: every scene on it, in order, each one once. */
   readonly visited: readonly Id[];
 }
 
@@ -58,8 +58,11 @@ export function createRules<Id extends string>(story: StoryGraph<Id>): GameRules
     return to;
   }
 
+  /** Going back to a scene, to choose again, undoes everything that came after it. */
   function showScene(state: GameState<Id>, sceneId: Id): GameState<Id> {
-    const visited = state.visited.includes(sceneId) ? state.visited : [...state.visited, sceneId];
+    const before = state.visited.indexOf(sceneId);
+    const kept = before === -1 ? state.visited : state.visited.slice(0, before);
+    const visited = [...kept, sceneId];
     return { screen: 'scene', sceneId, visited };
   }
 
