@@ -1,0 +1,113 @@
+import { bestEarningsFrom, exitsOf, type StoryGraph } from './story-graph';
+
+export type ScreenName = 'title' | 'map' | 'scene' | 'journey';
+
+/** Everything there is to know about a game in progress. The balance follows from `visited`. */
+export interface GameState<Id extends string = string> {
+  readonly screen: ScreenName;
+  /** The scene on show or, on the map, the mission waiting to be opened. */
+  readonly sceneId: Id;
+  /** Scenes seen so far, in order, each one once. */
+  readonly visited: readonly Id[];
+}
+
+export type GameAction<Id extends string = string> =
+  | { readonly type: 'start' }
+  | { readonly type: 'resume'; readonly game: GameState<Id> }
+  | { readonly type: 'openMission' }
+  /** Leave the scene by one of its exits. A final scene has none, so `to` is left out. */
+  | { readonly type: 'leave'; readonly to?: Id }
+  | { readonly type: 'quit' };
+
+export interface GameRules<Id extends string> {
+  readonly newGame: GameState<Id>;
+  readonly reduce: (state: GameState<Id>, action: GameAction<Id>) => GameState<Id>;
+  readonly balanceOf: (state: GameState<Id>) => number;
+  /** The balance when the last mission was opened, so the map can count up from it. */
+  readonly previousBalanceOf: (state: GameState<Id>) => number;
+  /** Scenes the player may see next, for loading their pictures early. */
+  readonly upcomingFrom: (state: GameState<Id>) => readonly Id[];
+}
+
+export function createRules<Id extends string>(story: StoryGraph<Id>): GameRules<Id> {
+  const missions: ReadonlySet<Id> = new Set(story.missions);
+  const bestFrom = bestEarningsFrom(story);
+  const newGame: GameState<Id> = { screen: 'title', sceneId: story.start, visited: [] };
+
+  const earnedIn = (ids: readonly Id[]) =>
+    ids.reduce((sum, id) => sum + (story.scenes[id].reward ?? 0), 0);
+
+  const balanceOf = (state: GameState<Id>) => earnedIn(state.visited);
+
+  const previousBalanceOf = ({ visited }: GameState<Id>) =>
+    earnedIn(visited.slice(0, visited.findLastIndex((id) => missions.has(id)) + 1));
+
+  const isEnding = (id: Id) => id === story.won || id === story.lost;
+
+  /**
+   * Where leaving the current scene really leads. An outcome settles the game: it is won once the
+   * goal is met, and lost once the goal is out of reach however well the player chooses from here.
+   */
+  function destination(state: GameState<Id>, to: Id | undefined): Id {
+    const isOutcome = story.scenes[state.sceneId].reward !== undefined;
+    if (to !== undefined && !isOutcome) return to;
+
+    const balance = balanceOf(state);
+    if (balance >= story.goal) return story.won;
+    if (to === undefined || balance + bestFrom[to] < story.goal) return story.lost;
+    return to;
+  }
+
+  function showScene(state: GameState<Id>, sceneId: Id): GameState<Id> {
+    const visited = state.visited.includes(sceneId) ? state.visited : [...state.visited, sceneId];
+    return { screen: 'scene', sceneId, visited };
+  }
+
+  function leave(state: GameState<Id>, to: Id | undefined): GameState<Id> {
+    if (state.screen !== 'scene') return state;
+
+    // Ignore anything that is not an exit, such as a tap on a button that is animating away.
+    const exits = exitsOf(story.scenes[state.sceneId]);
+    if (to === undefined ? exits.length > 0 : !exits.includes(to)) return state;
+
+    if (isEnding(state.sceneId)) return { ...state, screen: 'journey' };
+
+    const sceneId = destination(state, to);
+    return missions.has(sceneId) ? { ...state, screen: 'map', sceneId } : showScene(state, sceneId);
+  }
+
+  function reduce(state: GameState<Id>, action: GameAction<Id>): GameState<Id> {
+    switch (action.type) {
+      case 'start':
+        return showScene(newGame, story.start);
+      case 'resume':
+        return action.game;
+      case 'openMission':
+        return state.screen === 'map' ? showScene(state, state.sceneId) : state;
+      case 'leave':
+        return leave(state, action.to);
+      case 'quit':
+        return newGame;
+    }
+  }
+
+  function upcomingFrom(state: GameState<Id>): readonly Id[] {
+    switch (state.screen) {
+      case 'title':
+        return [story.start];
+      case 'map':
+        return [state.sceneId];
+      case 'scene': {
+        if (isEnding(state.sceneId)) return [];
+        const exits = exitsOf(story.scenes[state.sceneId]);
+        return exits.length > 0
+          ? exits.map((to) => destination(state, to))
+          : [destination(state, undefined)];
+      }
+      case 'journey':
+        return [];
+    }
+  }
+
+  return { newGame, reduce, balanceOf, previousBalanceOf, upcomingFrom };
+}

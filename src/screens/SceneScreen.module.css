@@ -1,0 +1,13 @@
+.earned,
+.nothing {
+  margin-block-start: 0.25rem;
+  font-size: 1.5rem;
+}
+
+.earned {
+  color: var(--sage);
+}
+
+.nothing {
+  color: var(--ink-soft);
+}

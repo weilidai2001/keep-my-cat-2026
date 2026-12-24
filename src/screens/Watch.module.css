@@ -1,0 +1,27 @@
+.arm {
+  position: relative;
+  grid-area: arm;
+  justify-self: start;
+  inline-size: var(--arm);
+  container-type: inline-size;
+}
+
+/* Lies over the white of the watch face in the drawing. */
+.face,
+.faceOff {
+  position: absolute;
+  inset-block-start: 27.5%;
+  inset-inline-start: 48.5%;
+  display: grid;
+  place-items: center;
+  inline-size: 24%;
+  block-size: 44%;
+  font-size: 5cqi;
+  letter-spacing: 0.08em;
+  background: var(--paper);
+  transition: opacity 300ms;
+}
+
+.faceOff {
+  opacity: 0;
+}

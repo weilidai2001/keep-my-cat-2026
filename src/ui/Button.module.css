@@ -1,0 +1,42 @@
+.button,
+.quiet {
+  min-block-size: 3rem;
+  padding: 0.5rem 1.5rem;
+  text-transform: uppercase;
+  transition:
+    scale 150ms,
+    background-color 150ms,
+    box-shadow 150ms;
+}
+
+.button {
+  min-inline-size: min(100%, 13rem);
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  /* Uneven corners, so the outline looks drawn by hand. */
+  border-radius: 18px 14px 20px 12px / 14px 20px 13px 18px;
+  box-shadow: 2px 3px 0 rgb(0 0 0 / 15%);
+}
+
+.quiet {
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background: var(--rose-pale);
+    scale: 1.04;
+  }
+
+  .quiet:hover {
+    color: var(--ink);
+  }
+}
+
+.button:active,
+.quiet:active {
+  box-shadow: none;
+  scale: 0.96;
+}

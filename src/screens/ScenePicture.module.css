@@ -1,0 +1,61 @@
+.frame {
+  position: absolute;
+  inset: 0;
+  /* Pictures slide in and out sideways, but may wobble over the top and bottom. */
+  overflow: clip visible;
+}
+
+.card,
+.live {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  transform-origin: center bottom;
+}
+
+.live {
+  cursor: pointer;
+}
+
+.hint {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 2rem;
+  pointer-events: none;
+  opacity: 0;
+  animation: swipe 2s 3s infinite;
+}
+
+@keyframes swipe {
+  0% {
+    opacity: 1;
+    transform: translate(50px, -50%) scale(0.5);
+  }
+
+  10% {
+    transform: translate(50px, -50%) scale(1.3);
+  }
+
+  50% {
+    opacity: 0.7;
+    transform: translate(-50px, -50%) scale(1.3);
+  }
+
+  75% {
+    transform: translate(-50px, -50%) scale(1.3);
+  }
+
+  100% {
+    opacity: 0.2;
+    transform: translate(-50px, -50%) scale(0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint {
+    display: none;
+  }
+}

@@ -1,0 +1,66 @@
+.layout {
+  /* The picture is as wide as the screen, unless that leaves too little room for the rest. */
+  --picture: min(100cqi, 100cqb - 15.5rem);
+
+  display: grid;
+  grid-template: 'top' minmax(6rem, 2fr) 'picture' auto 'controls' minmax(8rem, 3fr) / 100%;
+  block-size: 100%;
+  padding-block: var(--screen-top) var(--screen-bottom);
+  animation: appear 250ms ease-out;
+}
+
+.top {
+  display: grid;
+  grid-area: top;
+  align-content: center;
+  justify-self: center;
+  max-inline-size: 21rem;
+  padding: 0.25rem 1rem;
+  font-size: 1.125rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.picture {
+  position: relative;
+  grid-area: picture;
+  justify-self: center;
+  inline-size: var(--picture);
+  aspect-ratio: 1;
+}
+
+.picture > img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  grid-area: controls;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 1.25rem 1rem 0;
+}
+
+/* A phone on its side: the picture on the left, everything else beside it. */
+@container screen (aspect-ratio > 1.2) {
+  .layout {
+    --picture: calc(100cqb - var(--screen-top) - var(--screen-bottom));
+
+    grid-template: 'picture top' 1fr 'picture controls' 1fr / auto 1fr;
+    column-gap: 1rem;
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+
+  .top {
+    align-content: end;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

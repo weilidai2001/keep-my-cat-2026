@@ -1,0 +1,86 @@
+.layout {
+  --arm: min(100cqi, 62cqb);
+  --map: min(100cqi - 1.5rem, 100cqb - var(--arm) * 0.43 - var(--screen-top) - 6rem);
+
+  display: grid;
+  grid-template: 'title' 4rem 'map' 1fr 'arm' auto / 100%;
+  place-items: center;
+  block-size: 100%;
+  padding-block: var(--screen-top) max(0.5rem, env(safe-area-inset-bottom));
+  animation: appear 250ms ease-out;
+}
+
+.title {
+  grid-area: title;
+  inline-size: min(60cqi, 16rem);
+}
+
+.map {
+  display: grid;
+  grid-area: map;
+  grid-template-columns: repeat(var(--columns), 1fr);
+  place-items: center;
+  inline-size: var(--map);
+}
+
+.map > * {
+  inline-size: 100%;
+  aspect-ratio: 1;
+}
+
+.map > .path {
+  inline-size: 17%;
+}
+
+.active {
+  position: relative;
+  border-radius: 50%;
+  animation: flare 2s infinite;
+  transition: scale 150ms;
+}
+
+/* The dot is smaller than a fingertip, so let taps around it count too. */
+.active::after {
+  position: absolute;
+  inset: -0.75rem;
+  border-radius: 50%;
+  content: '';
+}
+
+.active:active {
+  scale: 0.9;
+}
+
+@media (hover: hover) {
+  .active:hover {
+    scale: 1.15;
+  }
+}
+
+@container screen (aspect-ratio > 1.2) {
+  .layout {
+    --arm: min(100cqi - var(--map) - 2rem, 100cqb);
+    --map: calc(100cqb - var(--screen-top) - 1rem);
+
+    grid-template: 'map title' 1fr 'map arm' auto / auto 1fr;
+    column-gap: 1rem;
+    padding-inline: max(1rem, env(safe-area-inset-left)) env(safe-area-inset-right);
+  }
+}
+
+@keyframes flare {
+  0% {
+    box-shadow: 0 0 0 0 rgb(229 164 181 / 60%);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 15px rgb(229 164 181 / 0%);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

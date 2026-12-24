@@ -1,0 +1,57 @@
+.desk {
+  block-size: 100dvh;
+  background: var(--paper);
+}
+
+.phone {
+  block-size: 100%;
+}
+
+/* Every size in the game is relative to this box, so the same layout works in both places. */
+.screen {
+  block-size: 100%;
+  overflow: hidden;
+  background: var(--paper);
+  container: screen / size;
+}
+
+@media (width >= 600px) and (height >= 600px) {
+  .desk {
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 50% 40%, var(--slate-light), var(--slate));
+  }
+
+  .phone {
+    --phone-height: min(100dvh - 3rem, 844px);
+
+    position: relative;
+    inline-size: calc(var(--phone-height) * 0.49);
+    min-inline-size: 330px;
+    block-size: var(--phone-height);
+    padding: 12px;
+    background: #14191d;
+    border-radius: 54px;
+    box-shadow:
+      inset 0 0 0 2px #4a545c,
+      0 2rem 4rem rgb(0 0 0 / 40%);
+  }
+
+  .screen {
+    border-radius: 42px;
+  }
+
+  /* The camera. Screens leave room for it with --screen-top. */
+  .phone::before {
+    position: absolute;
+    inset-block-start: 22px;
+    inset-inline-start: 50%;
+    z-index: 1;
+    inline-size: 84px;
+    block-size: 24px;
+    background: #14191d;
+    border-radius: 12px;
+    content: '';
+    translate: -50%;
+  }
+}
