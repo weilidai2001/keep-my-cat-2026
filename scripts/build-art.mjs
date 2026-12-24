@@ -5,6 +5,8 @@
 //   artwork/ui/*      ->  src/ui/art/*.webp                map, watch and title pieces
 //   artwork/icon.png  ->  public/icon-*.png                tab and home screen icons
 //
+// artwork/line-art/ keeps the uncoloured drawings behind the painted scenes. The game does not use it.
+//
 // Run `npm run art` after adding or changing a file in artwork/, and commit the result.
 
 import { mkdir, readdir, rm, stat } from 'node:fs/promises';
