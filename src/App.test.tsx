@@ -82,6 +82,26 @@ describe('playing the game', () => {
     expect(screen.getByRole('button', { name: 'Balance: £3,500' })).toBeInTheDocument();
   });
 
+  it('shows a picture that moves, or the still one to a player who asked for less movement', async () => {
+    const { unmount } = render(<App />);
+    await pressAll('Start', 'Skip intro', NEXT_MISSION, 'Yes, why not?');
+    expect(await screen.findByAltText(/^A giant cat flies a drone/)).toHaveAttribute(
+      'src',
+      expect.stringMatching(/drone-retrain\.svg/),
+    );
+    unmount();
+
+    const asked = window.matchMedia('(prefers-reduced-motion: reduce)');
+    vi.spyOn(asked, 'matches', 'get').mockReturnValue(true);
+    vi.stubGlobal('matchMedia', () => asked);
+    render(<App />);
+    await press('Continue');
+    expect(await screen.findByAltText(/^A giant cat flies a drone/)).toHaveAttribute(
+      'src',
+      expect.stringMatching(/drone-retrain\.webp/),
+    );
+  });
+
   it('can start afresh instead', async () => {
     const { unmount } = render(<App />);
     await pressAll('Start', 'Skip intro');

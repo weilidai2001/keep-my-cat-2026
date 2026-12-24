@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 850" width="850" height="850">
+  <!-- All three drones hover. The big one’s propellers spin. -->
+  <style>
+    image, g { transform-box: view-box; }
+    .fly { transform-origin: 480px 165px; animation: fly 9s ease-in-out infinite; }
+    @keyframes fly {
+      0%, 100% { transform: none; }
+      25% { transform: translate(7px, -10px) rotate(-1.5deg); }
+      55% { transform: translate(-8px, 4px) rotate(1.8deg); }
+      80% { transform: translate(-3px, -5px) rotate(-0.6deg); }
+    }
+    .prop1 { transform-origin: 428px 103px; animation: prop1 0.5s ease-in-out infinite; }
+    @keyframes prop1 {
+      0%, 100% { transform: none; }
+      50% { transform: rotate(2deg) scaleX(0.25) rotate(-2deg); }
+    }
+    .prop2 { transform-origin: 601px 119px; animation: prop2 0.46s ease-in-out infinite; }
+    @keyframes prop2 {
+      0%, 100% { transform: none; }
+      50% { transform: rotate(9deg) scaleX(0.25) rotate(-9deg); }
+    }
+    .prop3 { transform-origin: 337px 173px; animation: prop3 0.54s ease-in-out infinite; }
+    @keyframes prop3 {
+      0%, 100% { transform: none; }
+      50% { transform: rotate(-14deg) scaleX(0.25) rotate(14deg); }
+    }
+    .mini1 { transform-origin: 135px 260px; animation: mini1 7s ease-in-out infinite; }
+    @keyframes mini1 {
+      0%, 100% { transform: none; }
+      28% { transform: translate(10px, -9px) rotate(6deg); }
+      62% { transform: translate(-6px, 8px) rotate(-5deg); }
+    }
+    .mini2 { transform-origin: 748px 345px; animation: mini2 8s ease-in-out infinite; }
+    @keyframes mini2 {
+      0%, 100% { transform: none; }
+      30% { transform: translate(-11px, 7px) rotate(-6deg); }
+      66% { transform: translate(6px, -10px) rotate(5deg); }
+    }
+  </style>
+  <image href="base.png" width="850" height="850" />
+  <g class="fly">
+    <image class="prop1" href="prop1.png" x="357" y="85" width="119" height="32" />
+    <image class="prop2" href="prop2.png" x="535" y="93" width="129" height="50" />
+    <image class="prop3" href="prop3.png" x="277" y="142" width="125" height="53" />
+    <image href="drone.png" x="315" y="55" width="316" height="220" />
+  </g>
+  <image class="mini1" href="mini1.png" x="49" y="200" width="166" height="123" />
+  <image class="mini2" href="mini2.png" x="665" y="295" width="161" height="107" />
+</svg>

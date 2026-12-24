@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 850" width="850" height="850">
+  <!-- The money flutters down, the speakers thump, the notes hop, his foot taps, and the cat swings from the pole. -->
+  <style>
+    image, g { transform-box: view-box; }
+    .bill1 { transform-origin: 773px 114.5px; animation: bill1 6.4s ease-in-out infinite; }
+    @keyframes bill1 {
+      0%, 100% { transform: none; }
+      25% { transform: translate(7px, 6px) rotate(8deg); }
+      50% { transform: translate(0px, 9px); }
+      75% { transform: translate(-7px, 6px) rotate(-8deg); }
+    }
+    .bill2 { transform-origin: 688px 250px; animation: bill2 5.6s ease-in-out infinite; }
+    @keyframes bill2 {
+      0%, 100% { transform: none; }
+      25% { transform: translate(-6px, -7px) rotate(-7deg); }
+      50% { transform: translate(0px, -10.5px); }
+      75% { transform: translate(6px, -7px) rotate(7deg); }
+    }
+    .bill3 { transform-origin: 767px 675.5px; animation: bill3 6s ease-in-out infinite; }
+    @keyframes bill3 {
+      0%, 100% { transform: none; }
+      25% { transform: translate(8px, 6px) rotate(-9deg); }
+      50% { transform: translate(0px, 9px); }
+      75% { transform: translate(-8px, 6px) rotate(9deg); }
+    }
+    .bill4 { transform-origin: 713px 770.5px; animation: bill4 5.2s ease-in-out infinite; }
+    @keyframes bill4 {
+      0%, 100% { transform: none; }
+      25% { transform: translate(-8px, -6px) rotate(7deg); }
+      50% { transform: translate(0px, -9px); }
+      75% { transform: translate(8px, -6px) rotate(-7deg); }
+    }
+    .coin1 { transform-origin: 738.5px 466px; animation: coin1 3.6s ease-in-out infinite; }
+    @keyframes coin1 {
+      0%, 100% { transform: none; }
+      25% { transform: translate(3px, 6px) rotate(18deg); }
+      50% { transform: translate(0px, 9px); }
+      75% { transform: translate(-3px, 6px) rotate(-18deg); }
+    }
+    .coin2 { transform-origin: 713.5px 518.5px; animation: coin2 4s ease-in-out infinite; }
+    @keyframes coin2 {
+      0%, 100% { transform: none; }
+      25% { transform: translate(-3px, 7px) rotate(-20deg); }
+      50% { transform: translate(0px, 10.5px); }
+      75% { transform: translate(3px, 7px) rotate(20deg); }
+    }
+    .coin3 { transform-origin: 768.5px 547.5px; animation: coin3 3.4s ease-in-out infinite; }
+    @keyframes coin3 {
+      0%, 100% { transform: none; }
+      25% { transform: translate(3px, -6px) rotate(16deg); }
+      50% { transform: translate(0px, -9px); }
+      75% { transform: translate(-3px, -6px) rotate(-16deg); }
+    }
+    .speaker1 { transform-origin: 90px 823px; animation: speaker1 1.3s ease-in-out infinite; }
+    @keyframes speaker1 {
+      0%, 70%, 100% { transform: none; }
+      18% { transform: scale(1.03, 0.95); }
+      45% { transform: scale(0.98, 1.02); }
+    }
+    .speaker2 { transform-origin: 294px 823px; animation: speaker2 1.3s ease-in-out infinite; }
+    @keyframes speaker2 {
+      0%, 70%, 100% { transform: none; }
+      18% { transform: scale(1.03, 0.95); }
+      45% { transform: scale(0.98, 1.02); }
+    }
+    .note1 { transform-origin: 58px 654.5px; animation: note1 2.6s ease-in-out infinite; }
+    @keyframes note1 {
+      0%, 50%, 100% { transform: none; }
+      25% { transform: translate(3px, -11px) rotate(10deg); }
+      75% { transform: translate(-3px, -8px) rotate(-8deg); }
+    }
+    .note2 { transform-origin: 190px 676.5px; animation: note2 2.6s ease-in-out infinite; }
+    @keyframes note2 {
+      0%, 50%, 100% { transform: none; }
+      25% { transform: translate(-3px, -8px) rotate(-7deg); }
+      75% { transform: translate(4px, -12px) rotate(8deg); }
+    }
+    .cat { transform-origin: 421px 90px; animation: cat 4.6s ease-in-out infinite; }
+    @keyframes cat {
+      0%, 100% { transform: none; }
+      26% { transform: rotate(4deg); }
+      74% { transform: rotate(-3.5deg); }
+    }
+    .foot { transform-origin: 564px 647px; animation: foot 2.6s ease-in-out infinite; }
+    @keyframes foot {
+      0%, 34%, 68%, 100% { transform: none; }
+      16%, 50% { transform: rotate(-7deg); }
+    }
+  </style>
+  <image href="base.png" width="850" height="850" />
+  <image class="bill1" href="bill1.png" x="717" y="56" width="112" height="117" />
+  <image class="bill2" href="bill2.png" x="645" y="197" width="91" height="110" />
+  <image class="bill3" href="bill3.png" x="717" y="638" width="102" height="77" />
+  <image class="bill4" href="bill4.png" x="657" y="743" width="113" height="52" />
+  <image class="coin1" href="coin1.png" x="717" y="446" width="42" height="37" />
+  <image class="coin2" href="coin2.png" x="693" y="496" width="38" height="43" />
+  <image class="coin3" href="coin3.png" x="749" y="526" width="38" height="43" />
+  <image class="note1" href="note1.png" x="45" y="637" width="27" height="38" />
+  <image class="note2" href="note2.png" x="167" y="653" width="44" height="45" />
+  <image class="speaker1" href="speaker1.png" x="13" y="699" width="148" height="128" />
+  <image class="speaker2" href="speaker2.png" x="197" y="693" width="180" height="139" />
+  <image class="cat" href="cat.png" x="411" y="23" width="272" height="221" />
+  <image href="pole.png" x="406" y="15" width="33" height="102" />
+  <image class="foot" href="foot.png" x="533" y="624" width="110" height="77" />
+</svg>

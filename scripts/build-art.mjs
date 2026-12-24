@@ -2,12 +2,15 @@
 //
 //   artwork/scenes/*  ->  src/story/art/*.webp             story pictures and animations
 //                     ->  src/story/art/thumbnails/*.webp  small copies for the journey page
+//   artwork/moving/*  ->  src/story/art/*.svg              the same pictures with parts that move
 //   artwork/ui/*      ->  src/ui/art/*.webp                map, watch and title pieces
 //   artwork/icon.png  ->  public/icon-*.png                tab and home screen icons
 //
+// artwork/line-art/ keeps the uncoloured drawings behind the painted scenes. The game does not use it.
+//
 // Run `npm run art` after adding or changing a file in artwork/, and commit the result.
 
-import { mkdir, readdir, rm, stat } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { availableParallelism } from 'node:os';
 import { join, parse } from 'node:path';
 import sharp from 'sharp';
@@ -45,6 +48,30 @@ for (const { from, to, maxWidth, stillsOnly } of FOLDERS) {
     const target = join(root, to, `${parse(file).name}.webp`);
     jobs.push(() => convert(join(root, from, file), target, maxWidth));
   }
+}
+
+/**
+ * Packs a picture.svg and the layers it names into one file. The layers have to be inside it, because
+ * a browser does not load other files for an SVG that is shown as an image.
+ */
+async function pack(folder, target) {
+  let svg = await readFile(join(folder, 'picture.svg'), 'utf8');
+  for (const [, layer] of svg.matchAll(/href="([^"#]+\.png)"/g)) {
+    const webp = await sharp(join(folder, layer))
+      .webp({ quality: 82, alphaQuality: 90, effort: 6, smartSubsample: true })
+      .toBuffer();
+    svg = svg.replace(`"${layer}"`, `"data:image/webp;base64,${webp.toString('base64')}"`);
+  }
+  await writeFile(target, svg);
+  console.log(`${parse(target).base}: ${kb(svg.length)}`);
+  return svg.length;
+}
+
+for (const name of await readdir(join(root, 'artwork/moving'))) {
+  if (name.startsWith('.')) continue;
+  jobs.push(() =>
+    pack(join(root, 'artwork/moving', name), join(root, 'src/story/art', `${name}.svg`)),
+  );
 }
 
 for (const size of [48, 180, 512]) {

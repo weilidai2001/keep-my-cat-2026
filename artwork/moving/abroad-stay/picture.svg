@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 850" width="850" height="850">
+  <!-- The rain blows past, the wind pulls at both umbrellas, and the two cats float in the storm. -->
+  <style>
+    image, g { transform-box: view-box; }
+    .rain1 { transform-origin: 425px 300px; animation: rain1 1.7s linear infinite; }
+    @keyframes rain1 {
+      0%, 100% { transform: none; opacity: 1; }
+      28% { transform: translate(13.6px, 7.5px); opacity: 1; }
+      42% { transform: translate(20px, 11px); opacity: 0; }
+      43% { transform: translate(-20px, -11px); opacity: 0; }
+      58% { transform: translate(-14.8px, -8.1px); opacity: 1; }
+    }
+    .rain2 { transform-origin: 425px 300px; animation: rain2 2.1s linear infinite; }
+    @keyframes rain2 {
+      0%, 100% { transform: none; opacity: 1; }
+      28% { transform: translate(15px, 8.2px); opacity: 1; }
+      42% { transform: translate(22px, 12px); opacity: 0; }
+      43% { transform: translate(-22px, -12px); opacity: 0; }
+      58% { transform: translate(-16.3px, -8.9px); opacity: 1; }
+    }
+    .rain3 { transform-origin: 425px 300px; animation: rain3 1.9s linear infinite; }
+    @keyframes rain3 {
+      0%, 100% { transform: none; opacity: 1; }
+      28% { transform: translate(12.2px, 6.8px); opacity: 1; }
+      42% { transform: translate(18px, 10px); opacity: 0; }
+      43% { transform: translate(-18px, -10px); opacity: 0; }
+      58% { transform: translate(-13.3px, -7.4px); opacity: 1; }
+    }
+    .gust { transform-origin: 228px 635px; animation: gust 6.5s ease-in-out infinite; }
+    @keyframes gust {
+      0%, 100% { transform: none; }
+      18% { transform: rotate(-2.6deg); }
+      30% { transform: rotate(0.8deg); }
+      44% { transform: rotate(-2deg); }
+      62% { transform: rotate(1.6deg); }
+      82% { transform: rotate(-0.6deg); }
+    }
+    .cat1 { transform-origin: 165px 290px; animation: cat1 8s ease-in-out infinite; }
+    @keyframes cat1 {
+      0%, 100% { transform: none; }
+      28% { transform: translate(7px, -11px) rotate(4deg); }
+      64% { transform: translate(-5px, 7px) rotate(-3.5deg); }
+    }
+    .cat2 { transform-origin: 850px 170px; animation: cat2 7s ease-in-out infinite; }
+    @keyframes cat2 {
+      0%, 100% { transform: none; }
+      30% { transform: translate(5px, 9px); }
+      68% { transform: translate(2px, -9px); }
+    }
+    .brolly { transform-origin: 592px 763px; animation: brolly 5s ease-in-out infinite; }
+    @keyframes brolly {
+      0%, 100% { transform: none; }
+      20% { transform: rotate(4deg); }
+      42% { transform: rotate(-2.5deg); }
+      64% { transform: rotate(3deg); }
+      84% { transform: rotate(-1deg); }
+    }
+  </style>
+  <image href="base.png" width="850" height="850" />
+  <image class="rain1" href="rain1.png" x="0" y="29" width="850" height="664" />
+  <image class="rain2" href="rain2.png" x="0" y="47" width="800" height="755" />
+  <image class="rain3" href="rain3.png" x="0" y="15" width="850" height="736" />
+  <image class="cat1" href="cat1.png" x="37" y="118" width="261" height="346" />
+  <image class="cat2" href="cat2.png" x="653" y="65" width="197" height="217" />
+  <g class="gust">
+    <image href="umbrella.png" x="230" y="213" width="464" height="413" />
+    <image href="hook.png" x="101" y="605" width="111" height="98" />
+  </g>
+  <image href="fist.png" x="181" y="583" width="108" height="89" />
+  <image class="brolly" href="brolly.png" x="595" y="619" width="221" height="158" />
+</svg>

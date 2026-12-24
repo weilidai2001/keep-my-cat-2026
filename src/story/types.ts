@@ -5,6 +5,8 @@ export type Entrance = 'jackInTheBox' | 'slide' | 'zoom';
 
 export interface Picture {
   readonly src: string;
+  /** The same picture with parts that move, if there is one. Its first frame looks like `src`. */
+  readonly moving: string | undefined;
   /** A small copy, for the journey page. */
   readonly thumbnail: string;
   /** What the picture shows, including any words drawn in it. */

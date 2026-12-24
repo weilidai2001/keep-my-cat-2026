@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+  <!-- His raised fist, and the cat’s tail. -->
+  <style>
+    image, g { transform-box: view-box; }
+    .arm { transform-origin: 769.5px 401.5px; animation: arm 8s ease-in-out infinite; }
+    @keyframes arm {
+      0%, 10%, 62%, 100% { transform: none; }
+      18%, 34% { transform: rotate(-7deg); }
+      26%, 42% { transform: rotate(-0.5deg); }
+      50% { transform: rotate(-6deg); }
+    }
+    .tail { transform-origin: 346.5px 510px; animation: tail 6.5s ease-in-out infinite; }
+    @keyframes tail {
+      0%, 12%, 78%, 100% { transform: none; }
+      30%, 42% { transform: rotate(9deg); }
+      60% { transform: rotate(-5deg); }
+    }
+  </style>
+  <image href="base.png" width="1200" height="1200" />
+  <image class="tail" href="tail.png" x="241" y="451" width="130" height="81" />
+  <image class="arm" href="arm.png" x="727" y="138" width="104" height="302" />
+</svg>

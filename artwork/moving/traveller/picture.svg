@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+  <!-- He waves from the elbow, and the cat lifts its tail. -->
+  <style>
+    image, g { transform-box: view-box; }
+    .forearm { transform-origin: 656.47px 405.18px; animation: forearm 9s ease-in-out infinite; }
+    @keyframes forearm {
+      0%, 16%, 59%, 100% { transform: none; }
+      23% { transform: rotate(-5.5deg); }
+      32% { transform: rotate(4.5deg); }
+      41% { transform: rotate(-5deg); }
+      50% { transform: rotate(3deg); }
+    }
+    .lines { transform-origin: 656.47px 405.18px; animation: lines 9s ease-in-out infinite; }
+    @keyframes lines {
+      0%, 17%, 61%, 100% { transform: none; }
+      25% { transform: rotate(-1.4deg); }
+      34% { transform: rotate(1.8deg); }
+      43% { transform: rotate(-1.2deg); }
+      52% { transform: rotate(1.2deg); }
+    }
+    .tail { transform-origin: 1002.35px 1039.76px; animation: tail 7.5s ease-in-out infinite; }
+    @keyframes tail {
+      0%, 12%, 66%, 100% { transform: none; }
+      28%, 36% { transform: rotate(-7deg); }
+      52% { transform: rotate(3.5deg); }
+    }
+  </style>
+  <image href="base.png" width="1200" height="1200" />
+  <image class="tail" href="tail.png" x="980" y="1007" width="97" height="64" />
+  <image class="forearm" href="forearm.png" x="563" y="174" width="134" height="264" />
+  <image class="lines" href="lines.png" x="695" y="197" width="34" height="40" />
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 850" width="850" height="850">
+  <!-- Her hand waves, and the hearts bob. -->
+  <style>
+    image, g { transform-box: view-box; }
+    .hand { transform-origin: 720px 500px; animation: hand 7.5s ease-in-out infinite; }
+    @keyframes hand {
+      0%, 12%, 62%, 100% { transform: none; }
+      21%, 41% { transform: rotate(8deg); }
+      31% { transform: rotate(-7deg); }
+      51% { transform: rotate(-6deg); }
+    }
+    .heart1 { transform-origin: 692px 285px; animation: heart1 5s ease-in-out infinite; }
+    @keyframes heart1 {
+      0%, 100% { transform: none; }
+      50% { transform: translate(3px, -12px) rotate(12deg) scale(1.08); }
+    }
+    .heart2 { transform-origin: 178px 448px; animation: heart2 6.2s ease-in-out infinite; }
+    @keyframes heart2 {
+      0%, 100% { transform: none; }
+      50% { transform: translate(-3px, -11px) rotate(-9deg) scale(1.05); }
+    }
+    .heart3 { transform-origin: 159.5px 575.5px; animation: heart3 5.6s ease-in-out infinite; }
+    @keyframes heart3 {
+      0%, 100% { transform: none; }
+      50% { transform: translate(2px, -13px) rotate(10deg) scale(1.08); }
+    }
+    .heart4 { transform-origin: 67.5px 717.5px; animation: heart4 6.8s ease-in-out infinite; }
+    @keyframes heart4 {
+      0%, 100% { transform: none; }
+      50% { transform: translate(3px, -10px) rotate(-11deg) scale(1.06); }
+    }
+    .heart5 { transform-origin: 222px 707.5px; animation: heart5 5.2s ease-in-out infinite; }
+    @keyframes heart5 {
+      0%, 100% { transform: none; }
+      50% { transform: translate(-2px, -14px) rotate(9deg) scale(1.1); }
+    }
+  </style>
+  <image href="base.png" width="850" height="850" />
+  <image class="heart1" href="heart1.png" x="671" y="268" width="38" height="37" />
+  <image class="heart2" href="heart2.png" x="157" y="424" width="44" height="47" />
+  <image class="heart3" href="heart3.png" x="141" y="557" width="38" height="38" />
+  <image class="heart4" href="heart4.png" x="45" y="700" width="44" height="39" />
+  <image class="heart5" href="heart5.png" x="205" y="691" width="36" height="32" />
+  <image class="hand" href="hand.png" x="672" y="374" width="134" height="132" />
+  <image href="cuff.png" x="664" y="478" width="110" height="45" />
+</svg>

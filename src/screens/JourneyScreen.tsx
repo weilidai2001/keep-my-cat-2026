@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { journeyThrough, type Game, type JourneyStop } from '../game';
 import { Button } from '../ui/Button';
 import { Dialog } from '../ui/Dialog';
+import { fileFor } from '../ui/picture-files';
 import styles from './JourneyScreen.module.css';
 
 export function JourneyScreen({ game }: { readonly game: Game }) {
@@ -40,7 +41,12 @@ export function JourneyScreen({ game }: { readonly game: Game }) {
       <Dialog open={isOpen} label="What this means in 2037" onClose={() => setIsOpen(false)}>
         {selected && (
           <>
-            <img src={selected.picture.src} alt={selected.picture.alt} width={850} height={850} />
+            <img
+              src={fileFor(selected.picture)}
+              alt={selected.picture.alt}
+              width={850}
+              height={850}
+            />
             <p>{selected.lesson}</p>
           </>
         )}

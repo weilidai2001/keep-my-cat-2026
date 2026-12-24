@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+  <!-- The record spins, the shears go up and down, the pink puff dabs, and the sheep’s leg twitches. -->
+  <style>
+    image, g { transform-box: view-box; }
+    .record { transform-origin: 941px 175px; animation: record 7s linear infinite; }
+    @keyframes record {
+      0% { transform: none; }
+      100% { transform: rotate(360deg); }
+    }
+    .shears { transform-origin: 1037px 828px; animation: shears 3.8s ease-in-out infinite; }
+    @keyframes shears {
+      0%, 100% { transform: none; }
+      25% { transform: rotate(2.3deg); }
+      75% { transform: rotate(-2deg); }
+    }
+    .pom { transform-origin: 38px 1102px; animation: pom 5s ease-in-out infinite; }
+    @keyframes pom {
+      0%, 88%, 100% { transform: none; }
+      18%, 54% { transform: rotate(4deg); }
+      36% { transform: rotate(-2.5deg); }
+      72% { transform: rotate(-2deg); }
+    }
+    .lines1 { transform-origin: 160px 840px; animation: lines1 5s ease-in-out infinite; }
+    @keyframes lines1 {
+      0%, 88%, 100% { transform: none; }
+      18%, 54% { transform: translate(6px, 4px); }
+      36%, 72% { transform: translate(-3px, -2px); }
+    }
+    .lines2 { transform-origin: 198px 1030px; animation: lines2 5s ease-in-out infinite; }
+    @keyframes lines2 {
+      0%, 88%, 100% { transform: none; }
+      18%, 54% { transform: translate(9px, 7px); }
+      36%, 72% { transform: translate(-3px, -2px); }
+    }
+    .leg { transform-origin: 318px 722px; animation: leg 7s ease-in-out infinite; }
+    @keyframes leg {
+      0%, 48%, 74%, 100% { transform: none; }
+      54%, 66% { transform: rotate(3.6deg); }
+      60% { transform: rotate(-1deg); }
+    }
+  </style>
+  <image href="base.png" width="1200" height="1200" />
+  <image class="lines1" href="lines1.png" x="140" y="814" width="39" height="36" />
+  <image class="lines2" href="lines2.png" x="184" y="1017" width="29" height="29" />
+  <image class="pom" href="pom.png" x="8" y="852" width="247" height="275" />
+  <image class="record" href="record.png" x="862" y="96" width="159" height="159" />
+  <image href="needle.png" x="937" y="199" width="81" height="57" />
+  <image class="leg" href="leg.png" x="101" y="668" width="258" height="134" />
+  <image class="shears" href="shears.png" x="720" y="660" width="342" height="189" />
+</svg>

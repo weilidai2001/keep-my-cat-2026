@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 850" width="850" height="850">
+  <!-- The cat’s tail swishes in the suitcase. The ticket flaps in its mouth, and one ear twitches. -->
+  <style>
+    image, g { transform-box: view-box; }
+    .tail { transform-origin: 252px 643px; animation: tail 6.5s ease-in-out infinite; }
+    @keyframes tail {
+      0%, 10%, 86%, 100% { transform: none; }
+      28%, 38% { transform: rotate(3deg); }
+      60%, 68% { transform: rotate(-2.4deg); }
+    }
+    .ear { transform-origin: 396px 292px; animation: ear 7.5s ease-in-out infinite; }
+    @keyframes ear {
+      0%, 58%, 74%, 100% { transform: none; }
+      61% { transform: rotate(-7deg); }
+      65% { transform: rotate(2deg); }
+      69% { transform: rotate(-6deg); }
+    }
+    .ticket { transform-origin: 424px 412px; animation: ticket 5.2s ease-in-out infinite; }
+    @keyframes ticket {
+      0%, 78%, 100% { transform: none; }
+      16% { transform: rotate(2.6deg); }
+      32% { transform: rotate(-2deg); }
+      48% { transform: rotate(2.2deg); }
+      64% { transform: rotate(-1deg); }
+    }
+  </style>
+  <image href="base.png" width="850" height="850" />
+  <image class="tail" href="tail.png" x="141" y="418" width="147" height="254" />
+  <image class="ear" href="ear.png" x="369" y="243" width="54" height="70" />
+  <image class="ticket" href="ticket.png" x="351" y="384" width="143" height="95" />
+</svg>

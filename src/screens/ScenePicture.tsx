@@ -3,7 +3,7 @@ import { useState } from 'react';
 import type { Entrance, Picture } from '../story/types';
 import hintDot from '../ui/art/hint.webp';
 import { entranceVariants } from '../ui/entrances';
-import { useFreshPicture } from '../ui/picture-files';
+import { fileFor, useFreshPicture } from '../ui/picture-files';
 import styles from './ScenePicture.module.css';
 
 interface ScenePictureProps {
@@ -31,7 +31,7 @@ export function ScenePicture({ id, hint, ...card }: ScenePictureProps) {
 const isSwipeLeft = ({ offset, velocity }: PanInfo) => offset.x < -80 || velocity.x < -400;
 
 function Card({ picture, entrance, onAdvance }: Omit<ScenePictureProps, 'id' | 'hint'>) {
-  const src = useFreshPicture(picture.src);
+  const src = useFreshPicture(fileFor(picture));
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasArrived, setHasArrived] = useState(false);
   // Only once it has settled, so a double tap cannot skip the picture that comes after this one.
