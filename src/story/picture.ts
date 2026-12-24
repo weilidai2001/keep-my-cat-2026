@@ -1,6 +1,6 @@
 import type { Picture } from './types';
 
-const files = import.meta.glob<string>('./art/**/*.webp', {
+const files = import.meta.glob<string>('./art/**/*.{webp,svg}', {
   eager: true,
   query: '?url',
   import: 'default',
@@ -10,5 +10,10 @@ const files = import.meta.glob<string>('./art/**/*.webp', {
 export function picture(name: string, alt: string): Picture {
   const src = files[`./art/${name}.webp`];
   if (!src) throw new Error(`There is no picture called "${name}" in story/art.`);
-  return { src, thumbnail: files[`./art/thumbnails/${name}.webp`] ?? src, alt };
+  return {
+    src,
+    moving: files[`./art/${name}.svg`],
+    thumbnail: files[`./art/thumbnails/${name}.webp`] ?? src,
+    alt,
+  };
 }

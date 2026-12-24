@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+  <!-- The butterflies flap and drift, and the arm with the spray bottle lifts from the elbow. -->
+  <style>
+    image, g { transform-box: view-box; }
+    .arm { transform-origin: 374.82px 650.82px; animation: arm 11s ease-in-out infinite; }
+    @keyframes arm {
+      0%, 18%, 84%, 100% { transform: none; }
+      30%, 38%, 50%, 56% { transform: rotate(-4.5deg); }
+      44% { transform: rotate(-2deg); }
+      70%, 75% { transform: rotate(1.8deg); }
+    }
+    .fly-blue { transform-origin: 456.71px 201.18px; animation: fly-blue 21s ease-in-out infinite; }
+    @keyframes fly-blue {
+      0%, 4%, 88%, 100% { transform: none; }
+      15%, 25% { transform: translate(12px, -20px) rotate(5deg); }
+      37%, 48% { transform: translate(-10px, -30px) rotate(-4deg); }
+      59%, 68% { transform: translate(-20px, -8px) rotate(-7deg); }
+    }
+    .wing-blue { transform-origin: 456.71px 201.18px; animation: wing-blue 7s ease-in-out infinite; }
+    @keyframes wing-blue {
+      0%, 10%, 27%, 44%, 70%, 87%, 100% { transform: none; }
+      18% { transform: rotate(41.31deg) scaleY(0.58) rotate(-41.31deg); }
+      35% { transform: rotate(41.31deg) scaleY(0.62) rotate(-41.31deg); }
+      78% { transform: rotate(41.31deg) scaleY(0.75) rotate(-41.31deg); }
+    }
+    .fly-pink { transform-origin: 851.29px 235.06px; animation: fly-pink 25.5s ease-in-out infinite; }
+    @keyframes fly-pink {
+      0%, 8%, 92%, 100% { transform: none; }
+      19%, 30% { transform: translate(-14px, -16px) rotate(-5deg); }
+      43%, 54% { transform: translate(8px, -28px) rotate(4deg); }
+      66%, 74% { transform: translate(18px, -8px) rotate(6deg); }
+    }
+    .wing-pink { transform-origin: 851.29px 235.06px; animation: wing-pink 8.5s ease-in-out infinite; }
+    @keyframes wing-pink {
+      0%, 24%, 39%, 54%, 100% { transform: none; }
+      31% { transform: rotate(-68.03deg) scaleY(0.6) rotate(68.03deg); }
+      46% { transform: rotate(-68.03deg) scaleY(0.7) rotate(68.03deg); }
+    }
+  </style>
+  <image href="base.png" width="1200" height="1200" />
+  <image class="arm" href="arm.png" x="351" y="407" width="186" height="271" />
+  <g class="fly-blue">
+    <image class="wing-blue" href="blue-a.png" x="405" y="182" width="87" height="67" />
+    <image class="wing-blue" href="blue-b.png" x="434" y="141" width="74" height="94" />
+    <image href="blue-body.png" x="414" y="155" width="75" height="77" />
+  </g>
+  <g class="fly-pink">
+    <image class="wing-pink" href="pink-a.png" x="841" y="183" width="58" height="96" />
+    <image class="wing-pink" href="pink-b.png" x="794" y="174" width="85" height="72" />
+    <image href="pink-body.png" x="821" y="185" width="57" height="85" />
+  </g>
+</svg>

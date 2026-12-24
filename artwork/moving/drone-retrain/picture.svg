@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 850" width="850" height="850">
+  <!-- The cat works the sticks and the drone bobs. The propellers spin, his hand follows the text, and the tail swings. -->
+  <style>
+    image, g { transform-box: view-box; }
+    .bob { transform-origin: 380px 480px; animation: bob 5s ease-in-out infinite; }
+    @keyframes bob {
+      0%, 100% { transform: none; }
+      28% { transform: translate(1.5px, -4.5px) rotate(0.35deg); }
+      66% { transform: translate(-1.5px, 4px) rotate(-0.35deg); }
+    }
+    .tail { transform-origin: 737px 463px; animation: tail 7.5s ease-in-out infinite; }
+    @keyframes tail {
+      0%, 100% { transform: none; }
+      28% { transform: rotate(2.4deg); }
+      64% { transform: rotate(-2.6deg); }
+    }
+    .stick1 { transform-origin: 360px 298px; animation: stick1 5s ease-in-out infinite; }
+    @keyframes stick1 {
+      0%, 100% { transform: none; }
+      20% { transform: rotate(-9deg); }
+      56% { transform: rotate(8deg); }
+    }
+    .stick2 { transform-origin: 452px 289px; animation: stick2 5s ease-in-out infinite; }
+    @keyframes stick2 {
+      0%, 100% { transform: none; }
+      24% { transform: rotate(8deg); }
+      60% { transform: rotate(-9deg); }
+    }
+    .hand { transform-origin: 306px 677px; animation: hand 6s ease-in-out infinite; }
+    @keyframes hand {
+      0%, 20%, 100% { transform: none; }
+      38%, 50% { transform: rotate(7deg); }
+      72% { transform: rotate(-5deg); }
+    }
+    .back1 { transform-origin: 329px 387px; animation: back1 0.44s ease-in-out infinite; }
+    @keyframes back1 {
+      0%, 100% { transform: none; }
+      50% { transform: scaleX(0.25); }
+    }
+    .back2 { transform-origin: 427px 385px; animation: back2 0.5s ease-in-out infinite; }
+    @keyframes back2 {
+      0%, 100% { transform: none; }
+      50% { transform: scaleX(0.25); }
+    }
+    .front1 { transform-origin: 264px 417px; animation: front1 0.4s ease-in-out infinite; }
+    @keyframes front1 {
+      0%, 100% { transform: none; }
+      50% { transform: rotate(-2deg) scaleX(0.25) rotate(2deg); }
+    }
+    .front2 { transform-origin: 486px 407px; animation: front2 0.46s ease-in-out infinite; }
+    @keyframes front2 {
+      0%, 100% { transform: none; }
+      50% { transform: rotate(-2deg) scaleX(0.25) rotate(2deg); }
+    }
+  </style>
+  <image href="base.png" width="850" height="850" />
+  <image class="tail" href="tail.png" x="683" y="149" width="124" height="361" />
+  <image class="stick1" href="stick1.png" x="346" y="246" width="31" height="59" />
+  <image class="stick2" href="stick2.png" x="433" y="238" width="31" height="57" />
+  <g class="bob">
+    <image class="hand" href="hand.png" x="285" y="661" width="73" height="75" />
+    <image href="boy.png" x="252" y="371" width="300" height="309" />
+    <image class="back1" href="back1.png" x="260" y="368" width="127" height="39" />
+    <image class="back2" href="back2.png" x="376" y="367" width="122" height="32" />
+    <image class="front1" href="front1.png" x="179" y="401" width="177" height="33" />
+    <image class="front2" href="front2.png" x="398" y="391" width="180" height="37" />
+  </g>
+</svg>

@@ -110,6 +110,23 @@ describe('the story', () => {
   });
 });
 
+describe('the moving pictures', () => {
+  const files = import.meta.glob<string>('./art/*.svg', {
+    eager: true,
+    query: '?raw',
+    import: 'default',
+  });
+
+  it('are each used by a scene', () => {
+    const used = Object.values(story.scenes).flatMap(({ picture }) => picture.moving ?? []);
+    expect(new Set(used).size).toBe(Object.keys(files).length);
+  });
+
+  it.each(Object.entries(files))('%s holds everything it needs', (_name, svg) => {
+    expect(svg.match(/href="(?!data:image\/webp;base64,)[^"]*"/g)).toBeNull();
+  });
+});
+
 describe('the map', () => {
   const symbols = story.map.rows.join('');
 

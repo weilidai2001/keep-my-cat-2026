@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+  <!-- His waving hand, the scribble in the thought bubble, and the cat that ducks and peeks out again. -->
+  <style>
+    image, g { transform-box: view-box; }
+    .arm { transform-origin: 907px 799px; animation: arm 8s ease-in-out infinite; }
+    @keyframes arm {
+      0%, 12%, 57%, 100% { transform: none; }
+      20%, 38% { transform: rotate(-6deg); }
+      29%, 47% { transform: rotate(5deg); }
+    }
+    .bye { transform-origin: 1030px 600px; animation: bye 8s ease-in-out infinite; }
+    @keyframes bye {
+      0%, 14%, 54%, 100% { transform: none; }
+      23% { transform: translate(0px, -8px) rotate(-3deg); }
+      33% { transform: rotate(2deg); }
+      42% { transform: translate(0px, -7px) rotate(-2deg); }
+    }
+    .scribble { transform-origin: 628px 332px; animation: scribble 6.4s ease-in-out infinite; }
+    @keyframes scribble {
+      0%, 100% { transform: none; }
+      22% { transform: rotate(-10deg); }
+      44% { transform: rotate(7deg); }
+      66% { transform: rotate(-6deg); }
+      84% { transform: rotate(3deg); }
+    }
+    .cat { transform-origin: 500px 1040px; animation: cat 10s ease-in-out infinite; }
+    @keyframes cat {
+      0%, 42%, 75%, 100% { transform: none; }
+      50%, 62% { transform: translate(0px, 36px); }
+      70% { transform: translate(0px, -3px); }
+    }
+  </style>
+  <image href="base.png" width="1200" height="1200" />
+  <image class="arm" href="arm.png" x="857" y="611" width="239" height="249" />
+  <image class="bye" href="bye.png" x="975" y="514" width="100" height="95" />
+  <image class="scribble" href="scribble.png" x="596" y="271" width="63" height="126" />
+  <clipPath id="edge"><rect width="1200" height="1045" /></clipPath>
+  <g clip-path="url(#edge)">
+    <image class="cat" href="cat.png" x="424" y="938" width="214" height="121" />
+  </g>
+</svg>
