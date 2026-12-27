@@ -38,7 +38,7 @@ function Tool({ icon, onClick, children }: ToolProps) {
 export function Toolbar({ game }: { readonly game: Game }) {
   const still = useStill();
   const isReading = useIsReading();
-  const subtitles = useSubtitles();
+  const hasSubtitles = useSubtitles();
   const isInside = game.page !== null || game.state.screen !== 'title';
 
   return (
@@ -53,14 +53,9 @@ export function Toolbar({ game }: { readonly game: Game }) {
           {isReading ? 'Stop reading' : 'Read aloud'}
         </Tool>
       )}
-      {!subtitles.areNeeded && (
-        <Tool
-          icon={subtitles.areShown ? 'noWords' : 'words'}
-          onClick={() => setSubtitles(!subtitles.areShown)}
-        >
-          {subtitles.areShown ? 'Hide subtitles' : 'Show subtitles'}
-        </Tool>
-      )}
+      <Tool icon={hasSubtitles ? 'noWords' : 'words'} onClick={() => setSubtitles(!hasSubtitles)}>
+        {hasSubtitles ? 'Hide subtitles' : 'Show subtitles'}
+      </Tool>
       <Tool icon={still ? 'move' : 'stop'} onClick={() => setStill(!still)}>
         {still ? 'Start motion' : 'Stop motion'}
       </Tool>

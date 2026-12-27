@@ -32,7 +32,7 @@ It was made in 2017 as the graduation project for a Master of Arts in Illustrati
 
 - **Going back.** The game has Back and Home buttons, the browser's own back button works too, and a choice can be undone. A lost game can still be won by changing the last choice.
 - **Knowing what to do.** The map shows how much money you have, how much you need, and a button for the next mission. The money is there while you choose, too. When you lose, the game says why.
-- **Reading.** The words drawn in the pictures can be shown as subtitles, in plain English. That happens by itself when a drawing is no help: when the page is translated, the letters are made much bigger, or a picture does not load. The story can be read aloud, too.
+- **Reading.** The words drawn in the pictures can be shown as subtitles, in plain English. They are on from the start where a drawing is hard to use, because the page is translated, the letters are much bigger, or the screen is very small. A picture that does not load always has its words typed out. The story can be read aloud, too.
 - **Any screen, any hand.** The buttons stay in view on a phone held sideways, with large letters, or zoomed in. The next stop on the map does not depend on its colour, and a double tap counts as one.
 - **Playing again.** The outcomes you have found are kept from one game to the next, with a page of their own. There are 20, and the missing ones say where to look.
 

@@ -278,27 +278,34 @@ describe('the words drawn in a picture', () => {
     expect(screen.queryByText(/^You: “Wait a sec/)).not.toBeInTheDocument();
   });
 
-  it('are typed out as soon as the browser translates the page', async () => {
+  it('are typed out as soon as the browser translates the page, if nothing was chosen', async () => {
     render(<App />);
     await goToOfficer();
     document.documentElement.lang = 'fr';
     expect(await screen.findByText(GREETING)).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /subtitles$/ })).not.toBeInTheDocument();
 
     document.documentElement.lang = 'en';
     expect(await screen.findByRole('button', { name: 'Show subtitles' })).toBeInTheDocument();
     expect(screen.queryByText(GREETING)).not.toBeInTheDocument();
   });
 
-  it('are typed out for a player whose letters are too big for a drawing to keep up', async () => {
+  it('are typed out where the picture is small, unless the player chose otherwise', async () => {
     const { matchMedia } = window;
     vi.stubGlobal('matchMedia', (query: string) =>
       matchMedia(query.includes('20rem') ? '(min-width: 1px)' : query),
     );
-    render(<App />);
+    const { unmount } = render(<App />);
     await goToOfficer();
     expect(screen.getByText(GREETING)).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /subtitles$/ })).not.toBeInTheDocument();
+    await press('Hide subtitles');
+    expect(screen.queryByText(GREETING)).not.toBeInTheDocument();
+    unmount();
+
+    render(<App />);
+    await press('Continue');
+    expect(screen.queryByText(GREETING)).not.toBeInTheDocument();
+    await press('Show subtitles');
+    expect(screen.getByText(GREETING)).toBeInTheDocument();
   });
 });
 

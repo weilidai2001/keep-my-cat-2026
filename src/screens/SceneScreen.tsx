@@ -44,7 +44,7 @@ export function SceneScreen({ game }: { readonly game: Game }) {
 
   // The words in the picture can be read there, unless the picture is missing.
   const [missing, setMissing] = useState<SceneId>();
-  const isTyped = useSubtitles().areShown || missing === sceneId;
+  const isTyped = useSubtitles() || missing === sceneId;
   // With subtitles, pictures stay the same size, even where a scene has few words.
   const isShort = !isTyped && !ending && !(scene.text && scene.choices);
 

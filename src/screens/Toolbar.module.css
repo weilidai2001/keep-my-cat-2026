@@ -1,6 +1,7 @@
+/* Every size gives way to the width of the screen, so that no button falls off it with big letters. */
 .bar {
   display: flex;
-  gap: 0.25rem;
+  gap: min(0.25rem, 1.25cqi);
   justify-content: space-between;
 }
 
@@ -11,10 +12,11 @@
   gap: 0.125rem;
   align-items: center;
   justify-content: center;
+  min-inline-size: min(2.75rem, 13.75cqi);
   max-inline-size: 8rem;
   min-block-size: 3rem;
-  padding: 0.25rem;
-  font-size: 0.875rem;
+  padding: 0.25rem min(0.25rem, 1.25cqi);
+  font-size: min(0.875rem, 5cqi);
   line-height: 1.1;
   color: var(--ink-soft);
   border-radius: 0.75rem;
@@ -23,7 +25,7 @@
 
 .tool svg {
   flex: none;
-  inline-size: 1.5rem;
+  inline-size: min(1.5rem, 8cqi);
   fill: none;
   stroke: currentcolor;
   stroke-width: 2;
@@ -44,7 +46,7 @@
 }
 
 /* A phone on its side has no height to spare, and a big sheet has the width. */
-@container sheet (aspect-ratio > 1.2) and (width >= 30rem) {
+@container sheet (aspect-ratio > 1.2) and (width >= 38rem) {
   .bar:not(.outside) .tool:first-child {
     margin-inline-end: auto;
   }

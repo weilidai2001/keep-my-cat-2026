@@ -1,33 +1,29 @@
-import { useSyncExternalStore } from 'react';
 import { createSetting } from './setting';
 
-const subtitles = createSetting('keep-my-cat-subtitles', () => false);
+// A picture is a square, so the shorter side of the screen limits it. On less than the width of the
+// smallest phone, drawn words are smaller than typed ones. That happens on a phone held sideways,
+// and where the letters were made bigger or the page was zoomed in.
+const SMALL_PICTURE = '(width < 20rem) or (height < 20rem)';
 
-// The smallest phone is this wide. With less, the letters were made bigger, or the page was zoomed
-// in. A drawing stays as wide as the screen, so its words are now smaller than typed ones.
-const BIG_LETTERS = '(width < 20rem) or (height < 20rem)';
-
-/** Whether drawn words are not enough for this player: too small, or not in their language. */
+/** Whether drawn words are hard to use here: too small, or not in the player's language. */
 const areNeeded = (): boolean =>
   // A browser that translates the page changes its language, but it cannot translate a drawing.
-  matchMedia(BIG_LETTERS).matches || document.documentElement.lang !== 'en';
+  matchMedia(SMALL_PICTURE).matches || document.documentElement.lang !== 'en';
 
-function subscribe(listener: () => void) {
-  const bigLetters = matchMedia(BIG_LETTERS);
-  bigLetters.addEventListener('change', listener);
-  const translation = new MutationObserver(listener);
+function watchNeed(onChange: () => void) {
+  const smallPicture = matchMedia(SMALL_PICTURE);
+  smallPicture.addEventListener('change', onChange);
+  const translation = new MutationObserver(onChange);
   translation.observe(document.documentElement, { attributeFilter: ['lang'] });
   return () => {
-    bigLetters.removeEventListener('change', listener);
+    smallPicture.removeEventListener('change', onChange);
     translation.disconnect();
   };
 }
 
-export const setSubtitles = subtitles.set;
+// What the player chose in the game wins over what seems to be needed.
+const subtitles = createSetting('keep-my-cat-subtitles', areNeeded, watchNeed);
 
-/** Whether to type out the words that are drawn in the pictures, and whether there is a choice. */
-export function useSubtitles() {
-  const areChosen = subtitles.use();
-  const needed = useSyncExternalStore(subscribe, areNeeded);
-  return { areShown: areChosen || needed, areNeeded: needed };
-}
+export const setSubtitles = subtitles.set;
+/** Whether to type out the words that are drawn in the pictures. */
+export const useSubtitles = subtitles.use;

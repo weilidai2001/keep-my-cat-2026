@@ -1,7 +1,14 @@
 import { useSyncExternalStore } from 'react';
 
-/** A yes or no that the player can change at any moment, and that is remembered. */
-export function createSetting(key: string, byDefault: () => boolean) {
+/**
+ * A yes or no that the player can change at any moment, and that is remembered. Until they do,
+ * `byDefault` decides. If its answer can change, `watchDefault` tells when, until it is stopped.
+ */
+export function createSetting(
+  key: string,
+  byDefault: () => boolean,
+  watchDefault?: (onChange: () => void) => () => void,
+) {
   const listeners = new Set<() => void>();
   let chosen: boolean | undefined;
 
@@ -16,7 +23,11 @@ export function createSetting(key: string, byDefault: () => boolean) {
 
   function subscribe(listener: () => void) {
     listeners.add(listener);
-    return () => listeners.delete(listener);
+    const stopWatching = watchDefault?.(listener);
+    return () => {
+      listeners.delete(listener);
+      stopWatching?.();
+    };
   }
 
   const get = (): boolean => chosen ?? remembered() ?? byDefault();
