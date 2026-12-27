@@ -3,7 +3,7 @@ import styles from './Device.module.css';
 
 interface DeviceProps {
   /** Stays in place at the top, whatever is shown under it. */
-  readonly bar?: ReactNode;
+  readonly bar: ReactNode;
   readonly children: ReactNode;
 }
 
@@ -12,7 +12,7 @@ export function Device({ bar, children }: DeviceProps) {
   return (
     <div className={styles.desk}>
       <div className={styles.sheet}>
-        {bar && <div className={styles.bar}>{bar}</div>}
+        <div className={styles.bar}>{bar}</div>
         <div className={styles.screen}>{children}</div>
       </div>
     </div>

@@ -26,6 +26,39 @@
   cursor: pointer;
 }
 
+.loading,
+.missing {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 1rem;
+  text-align: center;
+}
+
+/* Most pictures are there at once, so only say this when one is late. */
+.loading {
+  color: var(--ink-soft);
+  animation: late 1ms 600ms backwards;
+}
+
+.missing {
+  gap: 0.25rem;
+  background: var(--rose-pale);
+  border-radius: 28px 22px 30px 20px / 22px 30px 20px 28px;
+}
+
+.missing > span {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+@keyframes late {
+  from {
+    opacity: 0;
+  }
+}
+
 .hint {
   position: absolute;
   inset-block-start: 50%;

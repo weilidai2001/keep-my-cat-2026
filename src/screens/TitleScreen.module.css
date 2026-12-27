@@ -3,6 +3,18 @@
   color: var(--ink-soft);
 }
 
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Side by side, even on the smallest phone. */
+.pages > button {
+  padding-inline: 0.5rem;
+  font-size: 0.9375rem;
+}
+
 .question {
   display: grid;
   gap: 0.75rem;

@@ -13,12 +13,16 @@ export interface GameState<Id extends string = string> {
 
 export type GameAction<Id extends string = string> =
   | { readonly type: 'start' }
+  /** Start again at the first mission, for a player who knows the introduction. */
+  | { readonly type: 'replay' }
   | { readonly type: 'resume'; readonly game: GameState<Id> }
   | { readonly type: 'openMission' }
   /** Leave the scene by one of its exits. A final scene has none, so `to` is left out. */
   | { readonly type: 'leave'; readonly to?: Id }
   /** Undo the last move. A choice that is undone can be made differently. */
   | { readonly type: 'back' }
+  /** Return to the last choice that was made, to make it differently. */
+  | { readonly type: 'rechoose' }
   | { readonly type: 'quit' };
 
 export interface GameRules<Id extends string> {
@@ -83,6 +87,22 @@ export function createRules<Id extends string>(story: StoryGraph<Id>): GameRules
     return missions.has(sceneId) ? { ...state, screen: 'map', sceneId } : showScene(state, sceneId);
   }
 
+  /** The first mission, by the shortcut past the introduction if the story has one. */
+  function replay(): GameState<Id> {
+    const opening = showScene(newGame, story.start);
+    const { skip } = story.scenes[story.start];
+    return skip ? leave(opening, skip.to) : opening;
+  }
+
+  /**
+   * A game is lost by the choice that puts the goal out of reach, so making that one choice
+   * differently is always enough to win after all.
+   */
+  function rechoose(state: GameState<Id>): GameState<Id> {
+    const lastChoice = state.visited.findLast((id) => story.scenes[id].choices !== undefined);
+    return lastChoice === undefined ? state : showScene(state, lastChoice);
+  }
+
   /** The screen before this one, with nothing kept of what came after it. */
   function back(state: GameState<Id>): GameState<Id> {
     const { screen, sceneId, visited } = state;
@@ -103,6 +123,8 @@ export function createRules<Id extends string>(story: StoryGraph<Id>): GameRules
     switch (action.type) {
       case 'start':
         return showScene(newGame, story.start);
+      case 'replay':
+        return replay();
       case 'resume':
         return action.game;
       case 'openMission':
@@ -111,6 +133,8 @@ export function createRules<Id extends string>(story: StoryGraph<Id>): GameRules
         return leave(state, action.to);
       case 'back':
         return back(state);
+      case 'rechoose':
+        return rechoose(state);
       case 'quit':
         return newGame;
     }

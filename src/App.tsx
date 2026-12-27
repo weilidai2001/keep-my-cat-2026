@@ -1,6 +1,6 @@
 import { MotionConfig } from 'motion/react';
 import { useEffect, useRef, type ComponentType } from 'react';
-import { useGame, type Game } from './game';
+import { useGame, type Game, type Page } from './game';
 import type { State } from './game/rules';
 import { preloadUpcoming } from './preload';
 import { AboutScreen } from './screens/AboutScreen';
@@ -21,14 +21,18 @@ const screens: Record<State['screen'], ComponentType<{ readonly game: Game }>> =
   journey: JourneyScreen,
 };
 
+const pages: Record<Page, ComponentType<{ readonly game: Game }>> = {
+  about: AboutScreen,
+  found: JourneyScreen,
+};
+
 export function App() {
   const game = useGame();
-  const { state, isAbout } = game;
-  const Screen = isAbout ? AboutScreen : screens[state.screen];
-  const hasToolbar = isAbout || state.screen !== 'title';
+  const { state, page } = game;
+  const Screen = page ? pages[page] : screens[state.screen];
 
   const words = wordsOn(game);
-  const reader = useReadAloud(`${words.text} ${words.options}`.trim());
+  useReadAloud(`${words.text} ${words.options}`.trim());
 
   const still = useStill();
   useEffect(() => {
@@ -37,19 +41,20 @@ export function App() {
 
   useEffect(() => preloadUpcoming(state), [state]);
 
-  // The button that was pressed is gone when another screen takes over, and the focus with it.
+  // The button that was pressed may be gone from the next screen or scene, and the focus with it.
   // Without this, a keyboard or screen reader would start from the top of the page again.
   const main = useRef<HTMLElement>(null);
-  const shown = useRef(Screen);
+  const place = `${page} ${state.screen} ${state.sceneId}`;
+  const shown = useRef(place);
   useEffect(() => {
-    if (shown.current === Screen) return;
-    shown.current = Screen;
+    if (shown.current === place) return;
+    shown.current = place;
     if (document.activeElement === document.body) main.current?.focus({ preventScroll: true });
-  }, [Screen]);
+  }, [place]);
 
   return (
     <MotionConfig reducedMotion={still ? 'always' : 'user'}>
-      <Device bar={hasToolbar && <Toolbar game={game} reader={reader} />}>
+      <Device bar={<Toolbar game={game} />}>
         <main ref={main} tabIndex={-1} style={{ blockSize: '100%', outline: 'none' }}>
           <h1 className="visually-hidden">Keep My Cat</h1>
           <Screen game={game} />

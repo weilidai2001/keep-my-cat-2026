@@ -7,12 +7,18 @@
   animation: appear 250ms ease-out;
 }
 
+.title {
+  padding-block-end: 0.75rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
 .stops {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 0.75rem;
-  /* Five rows of thumbnails, and room for the button under them. */
-  inline-size: min(100%, (100cqb - 17rem) * 0.8);
+  /* Five rows of thumbnails, and room for the words and the button around them. */
+  inline-size: min(100%, max(13rem, (100cqb - 18rem) * 0.8));
   margin: 0 auto;
   padding: 0;
   list-style: none;
@@ -27,16 +33,17 @@
   transition: scale 150ms;
 }
 
-.stop:disabled {
-  opacity: 0.2;
+.missing {
+  filter: grayscale(1);
+  opacity: 0.35;
 }
 
-.stop:active:enabled {
+.stop:active {
   scale: 0.94;
 }
 
 @media (hover: hover) {
-  .stop:hover:enabled {
+  .stop:hover {
     scale: 1.08;
   }
 }
@@ -45,30 +52,41 @@
   display: grid;
   gap: 0.75rem;
   justify-items: center;
-  padding-block-start: 1.25rem;
+  padding-block-start: 1rem;
   text-align: center;
+  text-wrap: balance;
 }
 
-@container screen (aspect-ratio > 1.2) {
+.review p {
+  margin-block-start: 0.5rem;
+}
+
+@container screen (aspect-ratio > 1.2) and (width >= 30rem) {
   .layout {
-    grid-template-columns: 1fr 17rem;
-    align-items: center;
+    grid-template: 'stops title' auto 'stops controls' auto / 1fr 17rem;
     column-gap: 1.5rem;
     padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
   }
 
   /* Seven across and three down, or five by four where the screen is not that wide. */
   .stops {
+    grid-area: stops;
     grid-template-columns: repeat(7, 1fr);
+    align-self: center;
     inline-size: min(100%, (100cqb - 2rem) * 2.3);
   }
 
+  .title {
+    align-self: end;
+  }
+
   .controls {
+    align-content: start;
     padding: 0;
   }
 }
 
-@container screen (aspect-ratio > 1.2) and (aspect-ratio < 2.1) {
+@container screen (aspect-ratio > 1.2) and (aspect-ratio < 2.1) and (width >= 30rem) {
   .stops {
     grid-template-columns: repeat(5, 1fr);
     inline-size: min(100%, (100cqb - 2rem) * 1.2);
@@ -81,8 +99,26 @@
     grid-template-columns: 1fr 20rem;
   }
 
+  .title {
+    font-size: 1.5rem;
+  }
+
   .controls {
     font-size: 1.25rem;
+  }
+}
+
+/* On a short screen, the words go beside the picture. Under it, nobody would find them. */
+@media (aspect-ratio > 1.2) and (height < 36rem) {
+  .review:has(img) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: center;
+  }
+
+  .review > img {
+    inline-size: min(100dvh - 8rem, 45vw);
   }
 }
 

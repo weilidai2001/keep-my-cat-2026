@@ -38,10 +38,19 @@
   }
 }
 
+/* The first page has nowhere to go back to, so it only has the settings. */
+.outside {
+  justify-content: center;
+}
+
 /* A phone on its side has no height to spare, and a big sheet has the width. */
-@container sheet (aspect-ratio > 1.2) {
-  .tool:first-child {
+@container sheet (aspect-ratio > 1.2) and (width >= 30rem) {
+  .bar:not(.outside) .tool:first-child {
     margin-inline-end: auto;
+  }
+
+  .outside {
+    justify-content: flex-end;
   }
 
   .tool {

@@ -151,6 +151,31 @@ describe('the game rules', () => {
     expect(rules.balanceOf(undone)).toBe(0);
   });
 
+  it('goes back to the last choice, and leaves things alone if there was none', () => {
+    const lost = play(
+      ...toFirstMission,
+      { type: 'leave', to: 'work-no' },
+      { type: 'leave', to: 'sing' },
+    );
+    expect(lost.sceneId).toBe('lost');
+    expect(rules.reduce(lost, { type: 'rechoose' })).toEqual(play(...toFirstMission));
+    const opening = play({ type: 'start' });
+    expect(rules.reduce(opening, { type: 'rechoose' })).toBe(opening);
+  });
+
+  it('starts again at the first mission if the story has a way past its introduction', () => {
+    expect(play({ type: 'replay' })).toEqual(play({ type: 'start' }));
+
+    const { scenes } = story;
+    const hello = { next: 'sing', skip: { text: 'Skip', to: 'work' } } as const;
+    const withSkip = createRules({ ...story, scenes: { ...scenes, hello } });
+    expect(withSkip.reduce(withSkip.newGame, { type: 'replay' })).toEqual({
+      screen: 'map',
+      sceneId: 'work',
+      visited: ['hello'],
+    });
+  });
+
   it('knows how much can still be earned', () => {
     expect(rules.bestEarningsFrom('hello')).toBe(100);
     expect(rules.bestEarningsFrom('sing')).toBe(40);

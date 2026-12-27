@@ -33,11 +33,21 @@ const isSwipeLeft = ({ offset, velocity }: PanInfo) => offset.x < -80 || velocit
 function Card({ picture, entrance, onAdvance }: Omit<ScenePictureProps, 'id' | 'hint'>) {
   const src = useFreshPicture(fileFor(picture));
   const [isLoaded, setIsLoaded] = useState(false);
+  const [hasFailed, setHasFailed] = useState(false);
   const [hasArrived, setHasArrived] = useState(false);
   // Only once it has settled, so a double tap cannot skip the picture that comes after this one.
   const isLive = useIsPresent() && hasArrived && onAdvance !== undefined;
 
-  return (
+  // Without the picture, say what it shows, so that the story can go on.
+  if (hasFailed)
+    return (
+      <p className={styles.missing}>
+        <span>The picture did not load</span>
+        {picture.alt}
+      </p>
+    );
+
+  const image = (
     <motion.img
       className={isLive ? styles.live : styles.card}
       src={src}
@@ -45,7 +55,7 @@ function Card({ picture, entrance, onAdvance }: Omit<ScenePictureProps, 'id' | '
       draggable={false}
       // Wait for the picture, so the entrance is not over before there is anything to see.
       onLoad={() => setIsLoaded(true)}
-      onError={() => setIsLoaded(true)}
+      onError={() => setHasFailed(true)}
       custom={entrance}
       variants={entranceVariants(entrance)}
       initial="hidden"
@@ -60,5 +70,12 @@ function Card({ picture, entrance, onAdvance }: Omit<ScenePictureProps, 'id' | '
         onDragEnd: (_event: unknown, info: PanInfo) => isSwipeLeft(info) && onAdvance(),
       })}
     />
+  );
+
+  return (
+    <>
+      {image}
+      {!isLoaded && <p className={styles.loading}>Loading the picture…</p>}
+    </>
   );
 }
