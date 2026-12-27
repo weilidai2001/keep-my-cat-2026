@@ -26,39 +26,23 @@ interface Words {
   readonly picture: string;
   /** What there is to read. */
   readonly text: string;
-  /** What can be done next. */
-  readonly options: string;
 }
 
-/** The current screen in words: for screen readers, and for reading aloud. */
+/** The current screen in words, for screen readers. */
 export function wordsOn(game: Game): Words {
-  const { state, balance, saved, page } = game;
-  const none = { picture: '', text: '', options: '' };
+  const { state, balance, page } = game;
+  const none = { picture: '', text: '' };
   // The About page is a page of text, which a screen reader reads by itself.
   if (page === 'about') return none;
 
-  const journey = {
-    ...none,
-    text: `${outcomesFound(game)}.`,
-    options: 'Open a picture to see what it says about 2037.',
-  };
+  const journey = { ...none, text: `${outcomesFound(game)}.` };
   if (page === 'found') return journey;
 
   switch (state.screen) {
     case 'title':
-      return {
-        ...none,
-        text: `Keep my cat! ${TAGLINE}. ${WARNING}.`,
-        options: saved
-          ? `${moneySoFar(balance)}. Press Continue to go on with your game.`
-          : 'Press Start to begin.',
-      };
+      return { ...none, text: `Keep my cat! ${TAGLINE}. ${WARNING}.` };
     case 'map':
-      return {
-        ...none,
-        text: `${moneySoFar(balance)}.`,
-        options: `Next mission: ${nextMission(game)?.title ?? ''}.`,
-      };
+      return { ...none, text: `${moneySoFar(balance)}.` };
     case 'journey':
       return journey;
     case 'scene': {
@@ -71,13 +55,7 @@ export function wordsOn(game: Game): Words {
         scene.reward !== undefined && `${moneyEarned(scene.reward)}. ${moneySoFar(balance)}.`,
         scene.lesson && `In 2037: ${scene.lesson}`,
       ];
-      return {
-        picture: scene.picture.alt,
-        text: said.filter(Boolean).join(' '),
-        options: scene.choices
-          ? `You can choose: ${scene.choices.map(({ text }) => text).join(' Or: ')}`
-          : '',
-      };
+      return { picture: scene.picture.alt, text: said.filter(Boolean).join(' ') };
     }
   }
 }

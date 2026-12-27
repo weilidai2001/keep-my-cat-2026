@@ -11,8 +11,6 @@ import { TitleScreen } from './screens/TitleScreen';
 import { Toolbar } from './screens/Toolbar';
 import { wordsOn } from './screens/words';
 import { Device } from './ui/Device';
-import { useReadAloud } from './ui/read-aloud';
-import { useStill } from './ui/stillness';
 
 const screens: Record<State['screen'], ComponentType<{ readonly game: Game }>> = {
   title: TitleScreen,
@@ -32,12 +30,6 @@ export function App() {
   const Screen = page ? pages[page] : screens[state.screen];
 
   const words = wordsOn(game);
-  useReadAloud(`${words.text} ${words.options}`.trim());
-
-  const still = useStill();
-  useEffect(() => {
-    document.documentElement.toggleAttribute('data-still', still);
-  }, [still]);
 
   useEffect(() => preloadUpcoming(state), [state]);
 
@@ -53,7 +45,7 @@ export function App() {
   }, [place]);
 
   return (
-    <MotionConfig reducedMotion={still ? 'always' : 'user'}>
+    <MotionConfig reducedMotion="user">
       <Device bar={<Toolbar game={game} />}>
         <main ref={main} tabIndex={-1} style={{ blockSize: '100%', outline: 'none' }}>
           <h1 className="visually-hidden">Keep My Cat</h1>
