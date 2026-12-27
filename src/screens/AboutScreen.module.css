@@ -1,0 +1,78 @@
+.page {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: center;
+  block-size: 100%;
+  padding: 1rem 1.25rem max(2rem, env(safe-area-inset-bottom));
+  overflow: hidden auto;
+  animation: appear 250ms ease-out;
+}
+
+.page > img {
+  inline-size: min(100%, 24rem);
+  border-radius: 1rem;
+}
+
+.words {
+  max-inline-size: 34rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.words h2 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.words h3 {
+  margin-block-start: 1.5rem;
+  font-size: 1.25rem;
+}
+
+.words p {
+  margin-block-start: 0.75rem;
+}
+
+.words strong {
+  font-weight: inherit;
+  background: linear-gradient(transparent 60%, var(--rose-pale) 60%);
+}
+
+.words dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1rem;
+  margin-block: 0.75rem 0;
+}
+
+.words dt {
+  color: var(--sage);
+}
+
+.words dd {
+  margin: 0;
+}
+
+.words button {
+  margin-block-start: 1.5rem;
+}
+
+@container screen (aspect-ratio > 1.2) {
+  .page {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 2.5rem;
+    padding-inline: max(2rem, env(safe-area-inset-left)) max(2rem, env(safe-area-inset-right));
+  }
+
+  /* Stays in view while the words scroll past. */
+  .page > img {
+    position: sticky;
+    inset-block-start: 0;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

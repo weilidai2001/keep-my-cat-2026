@@ -7,7 +7,7 @@ export const engineer = {
   'engineer-abroad': {
     picture: picture('abroad', 'Your cat sits in a packed suitcase with a ticket in its mouth.'),
     entrance: 'jackInTheBox',
-    text: 'Fancy living abroad?',
+    text: 'Would you like to live abroad?',
     choices: [
       { text: 'Sounds fun!', to: 'engineer-abroad-go' },
       { text: 'I’m not leaving home.', to: 'engineer-abroad-stay' },
@@ -29,7 +29,7 @@ export const engineer = {
       'It is raining cats. You smile under an umbrella that has blown inside out.',
     ),
     entrance: 'jackInTheBox',
-    text: 'Loving the British weather too much? That’s ok. There are other things to try…',
+    text: 'You like the British weather too much to leave? That’s OK. There are other things to try…',
     reward: 0,
     lesson: STAYING_HOME,
     next: 'engineer-kids',
@@ -62,7 +62,7 @@ export const engineer = {
       'You sit on the floor while a robot projects a lesson: Philosophy, advanced level. The cat knocks over a mug.',
     ),
     entrance: 'jackInTheBox',
-    text: 'One step closer to becoming the smartest guy…',
+    text: 'You are one step closer to being the smartest person in the room…',
     reward: 0,
     lesson: NO_CONTRIBUTION,
   },

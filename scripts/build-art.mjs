@@ -1,10 +1,12 @@
 // Turns the original artwork into the web-sized WebP files the game ships.
 //
-//   artwork/scenes/*  ->  src/story/art/*.webp             story pictures and animations
+//   artwork/scenes/*  ->  src/story/art/*.webp             story pictures
+//                     ->  src/story/art/*.moving.webp      the animated ones, next to a still last frame
 //                     ->  src/story/art/thumbnails/*.webp  small copies for the journey page
 //   artwork/moving/*  ->  src/story/art/*.svg              the same pictures with parts that move
 //   artwork/ui/*      ->  src/ui/art/*.webp                map, watch and title pieces
 //   artwork/icon.png  ->  public/icon-*.png                tab and home screen icons
+//   two of the scenes ->  public/share.jpg                 the preview of a link to the game
 //
 // artwork/line-art/ keeps the uncoloured drawings behind the painted scenes. The game does not use it.
 //
@@ -26,17 +28,33 @@ const FOLDERS = [
 
 const kb = (bytes) => `${Math.round(bytes / 1024)} kB`;
 
-async function convert(source, target, maxWidth) {
-  const image = sharp(source, { animated: true });
-  const { pages = 1, loop = 1 } = await image.metadata();
-  await image
-    .resize({ width: maxWidth, withoutEnlargement: true })
-    // `loop` is kept as it is in the GIF: most of the intro plays once and stops on its last frame.
-    .webp({ quality: 82, effort: 6, smartSubsample: true, ...(pages > 1 && { loop }) })
-    .toFile(target);
+// Movement that starts by itself has to stop by itself within five seconds (WCAG 2.2.2).
+const LONGEST_LOOP = 5000;
+
+const sized = (image, maxWidth) => image.resize({ width: maxWidth, withoutEnlargement: true });
+const compact = { quality: 82, effort: 6, smartSubsample: true };
+
+async function save(image, source, target) {
+  await image.toFile(target);
   const [before, after] = await Promise.all([stat(source), stat(target)]);
   console.log(`${parse(target).base}: ${kb(before.size)} -> ${kb(after.size)}`);
   return after.size;
+}
+
+/** An animation becomes two files: a still of its last frame, and the animation itself. */
+async function convert(source, target, maxWidth) {
+  const { pages = 1, loop = 1, delay = [] } = await sharp(source, { animated: true }).metadata();
+  const still = sized(sharp(source, { page: pages - 1 }), maxWidth).webp(compact);
+  const size = await save(still, source, target);
+  if (pages === 1) return size;
+
+  const duration = delay.reduce((sum, frame) => sum + frame, 0);
+  const moving = sized(sharp(source, { animated: true }), maxWidth).webp({
+    ...compact,
+    // Most of the intro plays once. What loops forever in the GIF gets as many rounds as fit.
+    loop: loop === 0 ? Math.floor(LONGEST_LOOP / duration) : loop,
+  });
+  return size + (await save(moving, source, target.replace(/\.webp$/, '.moving.webp')));
 }
 
 const jobs = [];
@@ -84,6 +102,29 @@ for (const size of [48, 180, 512]) {
     return bytes;
   });
 }
+
+/** The street from the intro, with the poster in front of it, at the size link previews use. */
+jobs.push(async () => {
+  const lastFrame = async (name) => {
+    const source = join(root, 'artwork/scenes', name);
+    const { pages } = await sharp(source, { animated: true }).metadata();
+    return sharp(source, { page: pages - 1 });
+  };
+  const poster = (await lastFrame('title.gif'))
+    .resize({ height: 570 })
+    .flatten({ background: '#fff' });
+  const street = (await lastFrame('intro-1.gif')).resize(630, 630);
+  const { size } = await sharp({
+    create: { width: 1200, height: 630, channels: 3, background: '#fff' },
+  })
+    .composite([
+      { input: await street.toBuffer(), left: 570, top: 0 },
+      { input: await poster.toBuffer(), left: 12, top: 30 },
+    ])
+    .jpeg({ quality: 86 })
+    .toFile(join(root, 'public/share.jpg'));
+  return size;
+});
 
 const sizes = [];
 const worker = async () => {

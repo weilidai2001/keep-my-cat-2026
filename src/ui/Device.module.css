@@ -3,16 +3,32 @@
   background: var(--paper);
 }
 
-.phone {
+.sheet {
+  display: flex;
+  flex-direction: column;
   block-size: 100%;
+  overflow: hidden;
+  background: var(--paper);
+  container: sheet / size;
+}
+
+.bar {
+  flex: none;
+  padding: var(--screen-top) max(0.5rem, env(safe-area-inset-right)) 0
+    max(0.5rem, env(safe-area-inset-left));
 }
 
 /* Every size in the game is relative to this box, so the same layout works in both places. */
 .screen {
-  block-size: 100%;
+  flex: 1;
+  min-block-size: 0;
   overflow: hidden;
-  background: var(--paper);
   container: screen / size;
+}
+
+/* The bar has already made room for a notch. */
+.bar + .screen {
+  --screen-top: 0.25rem;
 }
 
 @media (width >= 600px) and (height >= 600px) {
@@ -22,36 +38,17 @@
     background: radial-gradient(circle at 50% 40%, var(--slate-light), var(--slate));
   }
 
-  .phone {
-    --phone-height: min(100dvh - 3rem, 844px);
-
-    position: relative;
-    inline-size: calc(var(--phone-height) * 0.49);
-    min-inline-size: 330px;
-    block-size: var(--phone-height);
-    padding: 12px;
-    background: #14191d;
-    border-radius: 54px;
-    box-shadow:
-      inset 0 0 0 2px #4a545c,
-      0 2rem 4rem rgb(0 0 0 / 40%);
+  .sheet {
+    inline-size: min(100vw - 3rem, 72rem);
+    block-size: min(100dvh - 3rem, 52rem);
+    /* Uneven corners, like the buttons. */
+    border-radius: 28px 22px 30px 20px / 22px 30px 20px 28px;
+    box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 35%);
   }
+}
 
-  .screen {
-    border-radius: 42px;
-  }
-
-  /* The camera. Screens leave room for it with --screen-top. */
-  .phone::before {
-    position: absolute;
-    inset-block-start: 22px;
-    inset-inline-start: 50%;
-    z-index: 1;
-    inline-size: 84px;
-    block-size: 24px;
-    background: #14191d;
-    border-radius: 12px;
-    content: '';
-    translate: -50%;
+@media (width >= 600px) and (height >= 600px) and (orientation: portrait) {
+  .sheet {
+    block-size: min(100dvh - 3rem, 68rem);
   }
 }

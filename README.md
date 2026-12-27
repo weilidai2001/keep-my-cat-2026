@@ -4,7 +4,9 @@
 
 London, 2037. Robots do the work, everyone gets a basic income, and cats are taxed at £5,000 each. You have three months to find the money, or you lose your cat.
 
-It is an interactive story about what jobs might look like in the future. Pick your way through the missions, and see at the end what each choice says about work in 2037. It works best on a phone, held upright, and it runs in any browser.
+It is an interactive story about what jobs might look like in the future. Pick your way through the missions, and see what each choice says about work in 2037. It runs in any browser, on a phone or a bigger screen.
+
+It began as a graduation project for a Master of Arts in Illustration, produced in 2015. The game has an [About page](https://weilidai2001.github.io/keep-my-cat-2026/#about) that tells more.
 
 ## Before and after
 
@@ -19,25 +21,32 @@ It is an interactive story about what jobs might look like in the future. Pick y
 
 ### Movement
 
-14 pictures now move. Each painting is cut into parts, and the parts turn and slide like a paper puppet, so it is still the same crayon on paper. If your device is set to reduce motion, you see the still picture.
+14 pictures now move. Each painting is cut into parts, and the parts turn and slide like a paper puppet, so it is still the same crayon on paper. If your device is set to reduce motion, or you press “Stop motion”, you see the still picture.
 
 |            |                                                                                                                                                                                                                                 |                                                                                                                                                                                                          |                                                                                                                                                                                                               |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Before** | <img src="src/story/art/farmer-shear.webp" alt="Robot arms shear a sheep while a record plays" width="240">                                                                                                                     | <img src="src/story/art/abroad-stay.webp" alt="A storm of rain and cats" width="240">                                                                                                                    | <img src="src/story/art/billy-help.webp" alt="A flight over London on a drone" width="240">                                                                                                                   |
 | **After**  | <picture><source media="(prefers-reduced-motion: reduce)" srcset="src/story/art/farmer-shear.webp"><img src="src/story/art/farmer-shear.svg" alt="Robot arms shear a sheep while a record plays, moving" width="240"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="src/story/art/abroad-stay.webp"><img src="src/story/art/abroad-stay.svg" alt="A storm of rain and cats, moving" width="240"></picture> | <picture><source media="(prefers-reduced-motion: reduce)" srcset="src/story/art/billy-help.webp"><img src="src/story/art/billy-help.svg" alt="A flight over London on a drone, moving" width="240"></picture> |
 
+### Easier to follow
+
+- **Going back.** The game has Back and Home buttons, the browser's own back button works too, and a choice can be undone.
+- **Knowing what to do.** The map shows how much money you have, how much you need, and which mission is next. When you lose, the game says why.
+- **Reading.** The words drawn in the pictures are also there as real text, in plain English. They can be made bigger, translated by the browser, or read aloud, and a few spelling mistakes in the drawings are gone.
+- **Playing again.** The outcomes you have found are kept from one game to the next. There are 20.
+
 ## A remake of the 2025 game
 
 This is a remake of [keep-my-cat-2025](https://github.com/weilidai2001/keep-my-cat-2025), which was itself a remake of [the original from 2017](https://github.com/weilidai2001/keep-my-cat). The story is the same. So are the drawings, but now they are all in colour, and some of them move. The code was written from scratch.
 
-|              | 2017                 | 2025                       | 2026                             |
-| ------------ | -------------------- | -------------------------- | -------------------------------- |
-| Runs         | In the browser       | On a Next.js server        | In the browser, on GitHub Pages  |
-| Built with   | React 15, webpack 2  | React 19, Next.js 15       | React 19, Vite 8, TypeScript 7   |
-| Styles       | Sass and BEM         | Tailwind CSS               | CSS Modules                      |
-| Win and lose | Limits kept by hand  | The same, with a bug at £0 | Worked out from the story itself |
-| Pictures     | 22 MB of GIF and PNG | The same files             | 4 MB of WebP, 1 MB of moving SVG |
-| Drawings     | 22 not coloured yet  | The same                   | All in colour, 14 that move      |
+|              | 2017                 | 2025                       | 2026                               |
+| ------------ | -------------------- | -------------------------- | ---------------------------------- |
+| Runs         | In the browser       | On a Next.js server        | In the browser, on GitHub Pages    |
+| Built with   | React 15, webpack 2  | React 19, Next.js 15       | React 19, Vite 8, TypeScript 7     |
+| Styles       | Sass and BEM         | Tailwind CSS               | CSS Modules                        |
+| Win and lose | Limits kept by hand  | The same, with a bug at £0 | Worked out from the story itself   |
+| Pictures     | 22 MB of GIF and PNG | The same files             | 4.5 MB of WebP, 1 MB of moving SVG |
+| Drawings     | 22 not coloured yet  | The same                   | All in colour, 14 that move        |
 
 It also brings back things from 2017 that the 2025 version had lost: swiping through the intro, pictures that push each other off the screen, and a balance that counts up from where it was.
 
@@ -69,9 +78,9 @@ artwork/       the original drawings, not published
 src/
   engine/      the rules, for any story: no React, no words, no pictures
   story/       this story: chapters, map and pictures, but no logic
-  game/        the engine running this story, and the saved game
-  screens/     title, scene, map and journey
-  ui/          buttons, dialog, phone frame, picture effects
+  game/        the engine running this story, the saved game, and the browser's history
+  screens/     title, scene, map, journey, About page and toolbar
+  ui/          buttons, dialog, sheet of paper, picture effects, reading aloud
 ```
 
 Each folder only uses the ones above it. `ui/` is the exception: all it takes from the rest is what a picture is, and the list of effects a story can ask for.
@@ -89,6 +98,7 @@ The game is one small piece of state: the screen, the scene, and the scenes visi
   picture: picture('cat-cafe', 'What the drawing shows, for people who cannot see it.'),
   entrance: 'jackInTheBox',
   text: 'A cat café is hiring.',
+  caption: ['Owner: “Do you like cats?”'],
   choices: [
     { text: 'Bring your own cat', to: 'cat-cafe-hired' },
     { text: 'Just have a coffee', to: 'cat-cafe-coffee' },
@@ -96,12 +106,16 @@ The game is one small piece of state: the screen, the scene, and the scenes visi
 },
 ```
 
-A scene has either `choices`, or a `next` scene. The outcome of a choice also has a `reward`, which can be 0, and a `lesson` for the journey page. An outcome with no `next` is the last one of its branch.
+`text` is the narrator, and `caption` repeats what is written in the drawing itself, one line for each speaker. Every scene needs at least one of the two, because words in a drawing cannot be read aloud, translated or made bigger.
+
+A scene has either `choices`, or a `next` scene. The outcome of a choice also has a `reward`, which can be 0, and a `lesson`, which is shown with it and on the journey page. An outcome with no `next` is the last one of its branch.
 
 **Make a picture move.** Cut the moving parts out of the picture and paint in what was behind them. Save them as PNG files in `artwork/moving/`, in a folder with the name of the picture, next to a `picture.svg` that puts them back together and moves them with CSS. [This one](artwork/moving/traveller-welcome/picture.svg) is a short example, and you can open it in a browser to see it move. Then run `npm run art`. The scene itself does not change: the game shows the moving picture wherever there is one. Let it start and end exactly like the still picture, which is what players see if they have asked for less movement.
+
+An animated GIF in `artwork/scenes/` works too: `npm run art` makes a moving and a still picture from it.
 
 **Put a mission on the map.** The map is drawn in text in [`src/story/map.ts`](src/story/map.ts). Add a letter, and say which scene it opens.
 
 **Add a picture effect.** Name it in `Entrance` in [`src/story/types.ts`](src/story/types.ts). The compiler then asks for it in [`src/ui/entrances.ts`](src/ui/entrances.ts).
 
-Mistakes are caught early. A link to a scene that does not exist fails to compile, and `npm test` finds scenes nobody can reach, dead ends, missions missing from the map, moving pictures that no scene uses, and a goal that cannot be met.
+Mistakes are caught early. A link to a scene that does not exist fails to compile, and `npm test` finds scenes nobody can reach, dead ends, scenes without words, missions missing from the map, moving pictures that no scene uses, and a goal that cannot be met.

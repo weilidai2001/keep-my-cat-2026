@@ -17,6 +17,8 @@ export type GameAction<Id extends string = string> =
   | { readonly type: 'openMission' }
   /** Leave the scene by one of its exits. A final scene has none, so `to` is left out. */
   | { readonly type: 'leave'; readonly to?: Id }
+  /** Undo the last move. A choice that is undone can be made differently. */
+  | { readonly type: 'back' }
   | { readonly type: 'quit' };
 
 export interface GameRules<Id extends string> {
@@ -25,6 +27,8 @@ export interface GameRules<Id extends string> {
   readonly balanceOf: (state: GameState<Id>) => number;
   /** The balance when the last mission was opened, so the map can count up from it. */
   readonly previousBalanceOf: (state: GameState<Id>) => number;
+  /** The most money that can be earned from this scene onwards. */
+  readonly bestEarningsFrom: (id: Id) => number;
   /** Scenes the player may see next, for loading their pictures early. */
   readonly upcomingFrom: (state: GameState<Id>) => readonly Id[];
 }
@@ -79,6 +83,22 @@ export function createRules<Id extends string>(story: StoryGraph<Id>): GameRules
     return missions.has(sceneId) ? { ...state, screen: 'map', sceneId } : showScene(state, sceneId);
   }
 
+  /** The screen before this one, with nothing kept of what came after it. */
+  function back(state: GameState<Id>): GameState<Id> {
+    const { screen, sceneId, visited } = state;
+    if (screen === 'title') return state;
+    if (screen === 'journey') return { ...state, screen: 'scene' };
+
+    // On the map, the mission is not part of the way here yet.
+    const before = screen === 'map' ? visited : visited.slice(0, -1);
+    if (screen === 'scene' && missions.has(sceneId))
+      return { screen: 'map', sceneId, visited: before };
+    const previous = before.at(-1);
+    return previous === undefined
+      ? newGame
+      : { screen: 'scene', sceneId: previous, visited: before };
+  }
+
   function reduce(state: GameState<Id>, action: GameAction<Id>): GameState<Id> {
     switch (action.type) {
       case 'start':
@@ -89,6 +109,8 @@ export function createRules<Id extends string>(story: StoryGraph<Id>): GameRules
         return state.screen === 'map' ? showScene(state, state.sceneId) : state;
       case 'leave':
         return leave(state, action.to);
+      case 'back':
+        return back(state);
       case 'quit':
         return newGame;
     }
@@ -112,5 +134,12 @@ export function createRules<Id extends string>(story: StoryGraph<Id>): GameRules
     }
   }
 
-  return { newGame, reduce, balanceOf, previousBalanceOf, upcomingFrom };
+  return {
+    newGame,
+    reduce,
+    balanceOf,
+    previousBalanceOf,
+    bestEarningsFrom: (id) => bestFrom[id],
+    upcomingFrom,
+  };
 }

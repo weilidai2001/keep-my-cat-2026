@@ -9,7 +9,7 @@ export const drone = {
       'You study a drone blueprint, with the cat looking over your shoulder.',
     ),
     entrance: 'jackInTheBox',
-    text: 'Do you want to become a drone engineer again? It will take a few weeks to retrain yourself though.',
+    text: 'Do you want to be a drone engineer again? You would need a few weeks of training first.',
     choices: [
       { text: 'Yes, why not?', to: 'drone-retrain' },
       { text: 'No, it takes too long.', to: 'drone-decline' },
@@ -24,7 +24,7 @@ export const drone = {
     text: 'You have gone back to your old job. You have 2 missions left to win the game.',
     reward: 3500,
     lesson:
-      'In 2037, STEM subjects will become even more important than they are now. People are much more likely to find jobs if they have skills in those areas.',
+      'Science, technology, engineering and maths will matter even more than they do now. People with those skills will find jobs more easily.',
     next: 'engineer-abroad',
   },
   'drone-decline': {
@@ -33,7 +33,7 @@ export const drone = {
     text: 'No worries, you still have 5 more missions to go.',
     reward: 0,
     lesson:
-      'STEM subjects will continue to be highly employable in 2037. But it doesn’t mean other jobs will completely disappear.',
+      'Science and technology skills will still be the surest way to a job. But other jobs will not disappear completely.',
     next: 'abroad',
   },
 } as const satisfies Chapter;

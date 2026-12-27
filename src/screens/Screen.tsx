@@ -6,14 +6,16 @@ interface ScreenProps {
   readonly top?: ReactNode;
   readonly picture: ReactNode;
   readonly controls: ReactNode;
+  /** Where space is short, make the picture smaller, because there is a lot to read. */
+  readonly isWordy?: boolean;
 }
 
 /** The layout most screens share: words, a square picture, and buttons in reach of a thumb. */
-export function Screen({ top, picture, controls }: ScreenProps) {
+export function Screen({ top, picture, controls, isWordy = false }: ScreenProps) {
   return (
     <div className={styles.layout}>
       <div className={styles.top}>{top}</div>
-      <div className={styles.picture}>{picture}</div>
+      <div className={`${styles.picture} ${isWordy ? styles.small : ''}`}>{picture}</div>
       <div className={styles.controls}>{controls}</div>
     </div>
   );

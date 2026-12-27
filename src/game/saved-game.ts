@@ -6,12 +6,20 @@ import type { State } from './rules';
 const KEY = 'keep-my-cat';
 const VERSION = 1;
 
+// Every outcome this player has ever reached. It outlives a game, so there is a reason to play again.
+const FOUND_KEY = 'keep-my-cat-found';
+
 const isSceneId = (value: unknown): value is SceneId =>
   typeof value === 'string' && Object.hasOwn(story.scenes, value);
 
-const SCREENS: readonly unknown[] = ['map', 'scene', 'journey'] satisfies State['screen'][];
+const SCREENS: readonly unknown[] = [
+  'title',
+  'map',
+  'scene',
+  'journey',
+] satisfies State['screen'][];
 
-function isState(value: unknown): value is State {
+export function isState(value: unknown): value is State {
   if (typeof value !== 'object' || value === null) return false;
   const { screen, sceneId, visited } = value as Record<string, unknown>;
   return (
@@ -28,7 +36,7 @@ export function loadGame(): State | null {
     const saved: unknown = JSON.parse(localStorage.getItem(KEY) ?? 'null');
     if (typeof saved !== 'object' || saved === null) return null;
     const { version, state } = saved as Record<string, unknown>;
-    return version === VERSION && isState(state) ? state : null;
+    return version === VERSION && isState(state) && state.screen !== 'title' ? state : null;
   } catch {
     return null; // Storage is blocked, or holds something that is not ours.
   }
@@ -47,5 +55,22 @@ export function clearGame(): void {
     localStorage.removeItem(KEY);
   } catch {
     // Nothing was saved, then.
+  }
+}
+
+export function loadFound(): readonly SceneId[] {
+  try {
+    const found: unknown = JSON.parse(localStorage.getItem(FOUND_KEY) ?? '[]');
+    return Array.isArray(found) ? found.filter(isSceneId) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveFound(found: readonly SceneId[]): void {
+  try {
+    localStorage.setItem(FOUND_KEY, JSON.stringify(found));
+  } catch {
+    // See saveGame.
   }
 }
