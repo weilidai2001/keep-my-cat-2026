@@ -3,7 +3,6 @@ import { journeyThrough, type Game, type Hint, type JourneyStop } from '../game'
 import { Button } from '../ui/Button';
 import { Dialog } from '../ui/Dialog';
 import { fileFor } from '../ui/picture-files';
-import { useReadAloud } from '../ui/read-aloud';
 import styles from './JourneyScreen.module.css';
 import { outcomesFound } from './words';
 
@@ -30,7 +29,6 @@ export function JourneyScreen({ game }: { readonly game: Game }) {
 
   const title = selected?.found ? 'In 2037' : 'Not found yet';
   const lines = selected && (selected.found ? [selected.lesson] : whereToLook(selected.hint));
-  useReadAloud(isOpen && lines ? `${title}: ${lines.join(' ')}` : '');
 
   const stops = journeyThrough(game.found);
   const hasMissing = stops.some((stop) => !stop.found);

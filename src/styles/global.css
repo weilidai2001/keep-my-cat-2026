@@ -103,12 +103,3 @@ button:disabled {
     animation-iteration-count: 1 !important;
   }
 }
-
-/* The same, for a player who pressed "Stop motion". */
-:root[data-still] *,
-:root[data-still] *::before,
-:root[data-still] *::after {
-  transition-duration: 1ms !important;
-  animation-duration: 1ms !important;
-  animation-iteration-count: 1 !important;
-}

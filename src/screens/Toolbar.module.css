@@ -40,7 +40,7 @@
   }
 }
 
-/* The first page has nowhere to go back to, so it only has the settings. */
+/* The first page has nowhere to go back to, so it only has the subtitles. */
 .outside {
   justify-content: center;
 }

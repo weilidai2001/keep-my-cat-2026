@@ -20,8 +20,6 @@ const NEXT_MISSION = /^Next: /;
 const GREETING = 'Officer: “Good morning, sir. I am here to take away your cat.”';
 const goToOfficer = () => pressAll('Start', 'Continue', 'Continue', 'Continue');
 
-const giantCat = async () => (await screen.findByAltText(/^A giant cat/)).getAttribute('src');
-
 /** The browser's own back button. */
 async function pressBrowserBack() {
   const gone = new Promise((resolve) => {
@@ -133,7 +131,7 @@ describe('playing the game', () => {
     expect(screen.getByAltText('Balance: £3,500')).toBeInTheDocument();
   });
 
-  it('shows a picture that moves, or the still one to a player who asked for less movement', async () => {
+  it('shows a picture that moves, or the still one where the device asks for less movement', async () => {
     const { unmount } = render(<App />);
     await pressAll('Start', 'Skip intro', NEXT_MISSION, 'Yes, why not?');
     expect(await screen.findByAltText(/^A giant cat flies a drone/)).toHaveAttribute(
@@ -393,53 +391,5 @@ describe('what the game says', () => {
     expect(document.activeElement).not.toBe(document.body);
     await pressAll('Back', 'Yes, why not?');
     expect(announced()).toMatch(/You earn £3,500\. You have £3,500 of £5,000\. In 2037: Science/);
-  });
-
-  it('stops the pictures from moving when asked, and remembers that', async () => {
-    const { unmount } = render(<App />);
-    await pressAll('Start', 'Skip intro', NEXT_MISSION, 'Yes, why not?', 'Stop motion');
-    await vi.waitFor(async () => expect(await giantCat()).toMatch(/drone-retrain\.webp/));
-    unmount();
-
-    render(<App />);
-    await press('Continue');
-    expect(await giantCat()).toMatch(/drone-retrain\.webp/);
-    await press('Start motion');
-    await vi.waitFor(async () => expect(await giantCat()).toMatch(/drone-retrain\.svg/));
-  });
-
-  it('reads the words and the choices aloud, once asked', async () => {
-    const speak = vi.fn<(speech: { text: string }) => void>();
-    vi.stubGlobal('speechSynthesis', { speak, cancel: vi.fn<() => void>() });
-    vi.stubGlobal(
-      'SpeechSynthesisUtterance',
-      class {
-        readonly text: string;
-        constructor(text: string) {
-          this.text = text;
-        }
-      },
-    );
-    render(<App />);
-    expect(speak).not.toHaveBeenCalled();
-    const spoken = () => speak.mock.lastCall?.[0].text;
-
-    // From the first page on, for those who cannot read what the Start button says.
-    await press('Read aloud');
-    expect(spoken()).toMatch(/An illustrated story from 2017.*Press Start to begin/);
-
-    await pressAll('Start', 'Skip intro', NEXT_MISSION);
-    expect(spoken()).toMatch(/drone engineer again\?.*You can choose: Yes/);
-    await press('Yes, why not?');
-    expect(spoken()).toMatch(/You earn £3,500/);
-
-    // A picture that is opened on the last page is read as well.
-    await pressAll('Continue', NEXT_MISSION, 'Sounds fun!', 'Continue', 'See what you found');
-    expect(spoken()).toMatch(/^You have found 2 of 20 outcomes/);
-    await press(/beach/);
-    expect(spoken()).toMatch(/^In 2037: Digital nomads/);
-
-    await pressAll('Close', 'Stop reading');
-    vi.unstubAllGlobals();
   });
 });

@@ -21,7 +21,7 @@ It was made in 2017 as the graduation project for a Master of Arts in Illustrati
 
 ### Movement
 
-14 pictures now move. Each painting is cut into parts, and the parts turn and slide like a paper puppet, so it is still the same crayon on paper. If your device is set to reduce motion, or you press “Stop motion”, you see the still picture.
+14 pictures now move. Each painting is cut into parts, and the parts turn and slide like a paper puppet, so it is still the same crayon on paper. If your device is set to reduce motion, you see the still picture.
 
 |            |                                                                                                                                                                                                                                 |                                                                                                                                                                                                          |                                                                                                                                                                                                               |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -32,7 +32,7 @@ It was made in 2017 as the graduation project for a Master of Arts in Illustrati
 
 - **Going back.** The game has Back and Home buttons, the browser's own back button works too, and a choice can be undone. A lost game can still be won by changing the last choice.
 - **Knowing what to do.** The map shows how much money you have, how much you need, and a button for the next mission. The money is there while you choose, too. When you lose, the game says why.
-- **Reading.** The words drawn in the pictures can be shown as subtitles, in plain English. They are on from the start where a drawing is hard to use, because the page is translated, the letters are much bigger, or the screen is very small. A picture that does not load always has its words typed out. The story can be read aloud, too.
+- **Reading.** The words drawn in the pictures can be shown as subtitles, in plain English. They are on from the start where a drawing is hard to use, because the page is translated, the letters are much bigger, or the screen is very small. A picture that does not load always has its words typed out.
 - **Any screen, any hand.** The buttons stay in view on a phone held sideways, with large letters, or zoomed in. The next stop on the map does not depend on its colour, and a double tap counts as one.
 - **Playing again.** The outcomes you have found are kept from one game to the next, with a page of their own. There are 20, and the missing ones say where to look.
 
@@ -81,7 +81,7 @@ src/
   story/       this story: chapters, map and pictures, but no logic
   game/        the engine running this story, the saved game, and the browser's history
   screens/     title, scene, map, outcomes, About page and toolbar
-  ui/          buttons, dialog, sheet of paper, picture effects, reading aloud
+  ui/          buttons, dialog, sheet of paper, picture effects
 ```
 
 Each folder only uses the ones above it. `ui/` is the exception: all it takes from the rest is what a picture is, and the list of effects a story can ask for.

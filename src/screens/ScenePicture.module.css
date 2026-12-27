@@ -99,7 +99,3 @@
     display: none;
   }
 }
-
-:root[data-still] .hint {
-  display: none;
-}
