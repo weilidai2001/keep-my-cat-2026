@@ -92,6 +92,12 @@ describe('playing the game', () => {
     expect(screen.getByText('One day: knock, knock!')).toBeInTheDocument();
   });
 
+  it('takes the first press, however soon after the page opens', async () => {
+    render(<App />);
+    await userEvent.click(screen.getByRole('button', { name: 'Start' }));
+    expect(screen.getByRole('button', { name: 'Skip intro' })).toBeInTheDocument();
+  });
+
   it('goes through the intro one picture at a time', async () => {
     render(<App />);
     await pressAll('Start', ...Array.from({ length: 7 }, () => 'Continue'));

@@ -43,10 +43,11 @@ export function useGame(): Game {
   const [found, setFound] = useState(loadFound);
 
   // The next screen often has a button in the same place, which a second tap must not press as well.
-  const shownAt = useRef(0);
+  // The screen the game opens on comes after no tap, so there the first press always counts.
+  const shown = useRef({ state, at: -Infinity });
 
   useEffect(() => {
-    shownAt.current = Date.now();
+    if (shown.current.state !== state) shown.current = { state, at: Date.now() };
     if (state.screen !== 'title') saveGame(state);
   }, [state]);
 
@@ -61,7 +62,7 @@ export function useGame(): Game {
     goTo({ state: next, page: null });
   };
   const play = (action: GameAction<SceneId>) => {
-    if (Date.now() - shownAt.current >= DOUBLE_TAP) show(rules.reduce(state, action));
+    if (Date.now() - shown.current.at >= DOUBLE_TAP) show(rules.reduce(state, action));
   };
 
   return {
