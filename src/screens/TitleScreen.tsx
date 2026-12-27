@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Game } from '../game';
+import { rules, type Game } from '../game';
 import { story } from '../story';
 import { picture } from '../story/picture';
 import { Button } from '../ui/Button';
@@ -7,6 +7,7 @@ import { Dialog } from '../ui/Dialog';
 import { fileFor } from '../ui/picture-files';
 import { Screen } from './Screen';
 import styles from './TitleScreen.module.css';
+import { moneySoFar, TAGLINE, WARNING } from './words';
 
 const poster = picture(
   'title',
@@ -14,12 +15,11 @@ const poster = picture(
 );
 
 export function TitleScreen({ game }: { readonly game: Game }) {
-  const { saved } = game;
+  // A game that has ended has nothing left to continue. What it found has a page of its own.
+  const saved = game.saved?.screen === 'journey' ? null : game.saved;
   const [isAsking, setIsAsking] = useState(false);
-  // Before the first outcome, and after the end, there is nothing to lose.
-  const isUnderWay =
-    saved?.screen !== 'journey' &&
-    saved?.visited.some((id) => story.scenes[id].reward !== undefined);
+  // Before the first outcome, there is nothing to lose.
+  const isUnderWay = saved?.visited.some((id) => story.scenes[id].reward !== undefined);
 
   return (
     <>
@@ -27,8 +27,8 @@ export function TitleScreen({ game }: { readonly game: Game }) {
         isWordy
         top={
           <>
-            <p>An illustrated story from 2017 about life in 2037</p>
-            <p className={styles.note}>Contains some adult humour</p>
+            <p>{TAGLINE}</p>
+            <p className={styles.note}>{WARNING}</p>
           </>
         }
         picture={<img src={fileFor(poster)} alt={poster.alt} width={900} height={938} />}
@@ -36,6 +36,7 @@ export function TitleScreen({ game }: { readonly game: Game }) {
           <>
             {saved ? (
               <>
+                {isUnderWay && <p>{moneySoFar(rules.balanceOf(saved))}</p>}
                 <Button onClick={game.resume}>Continue</Button>
                 <Button onClick={() => (isUnderWay ? setIsAsking(true) : game.start())}>
                   New game
@@ -44,9 +45,16 @@ export function TitleScreen({ game }: { readonly game: Game }) {
             ) : (
               <Button onClick={game.start}>Start</Button>
             )}
-            <Button onClick={game.openAbout} quiet>
-              About this story
-            </Button>
+            <div className={styles.pages}>
+              {game.found.length > 0 && (
+                <Button onClick={() => game.open('found')} quiet>
+                  What you found
+                </Button>
+              )}
+              <Button onClick={() => game.open('about')} quiet>
+                About this story
+              </Button>
+            </div>
           </>
         }
       />

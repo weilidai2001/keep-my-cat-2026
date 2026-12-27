@@ -6,4 +6,10 @@ export {
   type GameState,
   type ScreenName,
 } from './game';
-export { type Choice, type SceneRules, type StoryGraph } from './story-graph';
+export {
+  bestEarningsUntil,
+  wayTo,
+  type Choice,
+  type SceneRules,
+  type StoryGraph,
+} from './story-graph';

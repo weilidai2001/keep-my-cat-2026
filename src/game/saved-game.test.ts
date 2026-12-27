@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { State } from './rules';
-import { clearGame, loadFound, loadGame, saveFound, saveGame } from './saved-game';
+import { loadFound, loadGame, saveFound, saveGame } from './saved-game';
 
 const state: State = { screen: 'map', sceneId: 'abroad', visited: ['drone', 'drone-decline'] };
 
@@ -15,12 +15,10 @@ afterEach(() => {
 });
 
 describe('the saved game', () => {
-  it('comes back as it was saved, until it is cleared', () => {
+  it('comes back as it was saved', () => {
     expect(loadGame()).toBeNull();
     saveGame(state);
     expect(loadGame()).toEqual(state);
-    clearGame();
-    expect(loadGame()).toBeNull();
   });
 
   it.each([
@@ -44,7 +42,6 @@ describe('the saved game', () => {
   it('does not stop the game when storage is blocked', () => {
     vi.stubGlobal('localStorage', { getItem: blocked, setItem: blocked, removeItem: blocked });
     expect(() => saveGame(state)).not.toThrow();
-    expect(() => clearGame()).not.toThrow();
     expect(loadGame()).toBeNull();
     expect(() => saveFound(['drone-retrain'])).not.toThrow();
     expect(loadFound()).toEqual([]);
@@ -55,7 +52,7 @@ describe('the outcomes found so far', () => {
   it('outlive the game they were found in', () => {
     expect(loadFound()).toEqual([]);
     saveFound(['drone-retrain', 'abroad-go']);
-    clearGame();
+    saveGame(state);
     expect(loadFound()).toEqual(['drone-retrain', 'abroad-go']);
   });
 

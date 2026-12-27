@@ -30,10 +30,11 @@ It was made in 2017 as the graduation project for a Master of Arts in Illustrati
 
 ### Easier to follow
 
-- **Going back.** The game has Back and Home buttons, the browser's own back button works too, and a choice can be undone.
-- **Knowing what to do.** The map shows how much money you have, how much you need, and which mission is next. When you lose, the game says why.
+- **Going back.** The game has Back and Home buttons, the browser's own back button works too, and a choice can be undone. A lost game can still be won by changing the last choice.
+- **Knowing what to do.** The map shows how much money you have, how much you need, and a button for the next mission. The money is there while you choose, too. When you lose, the game says why.
 - **Reading.** The words drawn in the pictures are also there as real text, in plain English. They can be made bigger, translated by the browser, or read aloud, and a few spelling mistakes in the drawings are gone.
-- **Playing again.** The outcomes you have found are kept from one game to the next. There are 20.
+- **Any screen, any hand.** The buttons stay in view on a phone held sideways, with large letters, or zoomed in. The next stop on the map does not depend on its colour, and a double tap counts as one.
+- **Playing again.** The outcomes you have found are kept from one game to the next, with a page of their own. There are 20, and the missing ones say where to look.
 
 ## A remake of the 2025 game
 
@@ -79,7 +80,7 @@ src/
   engine/      the rules, for any story: no React, no words, no pictures
   story/       this story: chapters, map and pictures, but no logic
   game/        the engine running this story, the saved game, and the browser's history
-  screens/     title, scene, map, journey, About page and toolbar
+  screens/     title, scene, map, outcomes, About page and toolbar
   ui/          buttons, dialog, sheet of paper, picture effects, reading aloud
 ```
 

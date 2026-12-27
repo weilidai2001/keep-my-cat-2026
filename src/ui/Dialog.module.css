@@ -18,6 +18,12 @@
     display 200ms allow-discrete;
 }
 
+@media (aspect-ratio > 1.2) and (height < 36rem) {
+  .dialog:has(img) {
+    max-inline-size: min(38rem, 100vw - 2rem);
+  }
+}
+
 .dialog::backdrop {
   background: rgb(0 0 0 / 50%);
   opacity: 0;

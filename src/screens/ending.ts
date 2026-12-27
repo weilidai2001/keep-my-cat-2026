@@ -17,5 +17,5 @@ export function explainEnding(state: State): string | null {
   const reason = nextMission
     ? `The missions that are left could pay ${money(rules.bestEarningsFrom(nextMission))} at most, so you cannot reach ${goal} any more.`
     : `You needed ${goal}, and there are no missions left.`;
-  return `You have ${balance}. ${reason} Go back to change your last choice, or play again.`;
+  return `You have ${balance}. ${reason} But you can still change your last choice.`;
 }

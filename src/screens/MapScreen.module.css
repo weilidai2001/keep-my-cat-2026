@@ -1,25 +1,28 @@
 .layout {
-  --arm: min(100cqi, 62cqb);
-  --map: min(100cqi - 1.5rem, 100cqb - var(--arm) * 0.43 - var(--screen-top) - 9.5rem);
+  --arm: min(100cqi, 50cqb);
+  --map: clamp(9rem, 100cqb - var(--arm) * 0.43 - var(--screen-top) - 13rem, 100cqi - 1.5rem);
 
-  display: grid;
-  grid-template: 'title' 3rem 'goal' auto 'map' 1fr 'arm' auto / 100%;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   block-size: 100%;
   padding-block: var(--screen-top) max(0.5rem, env(safe-area-inset-bottom));
+  overflow: hidden auto;
   animation: appear 250ms ease-out;
 }
 
 .title {
-  grid-area: title;
+  flex: none;
   inline-size: min(50cqi, 14rem);
+  margin-block: 0.25rem 0.625rem;
 }
 
 .goal {
-  grid-area: goal;
+  flex: none;
   inline-size: min(100cqi - 2rem, 21rem);
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   text-align: center;
+  text-wrap: balance;
 }
 
 .progress {
@@ -31,17 +34,28 @@
   border-radius: 8px 6px 9px 5px;
 }
 
+/* The way on, in the pink of the dot it belongs to. In view even if the map has to scroll. */
 .next {
-  font-size: 1.125rem;
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 1;
+  flex: none;
+  max-inline-size: 100%;
+  padding: 0.5rem 1rem 0.75rem;
+}
+
+.next button {
   text-wrap: balance;
+  background: var(--rose);
 }
 
 .map {
   display: grid;
-  grid-area: map;
+  flex: none;
   grid-template-columns: repeat(var(--columns), 1fr);
   place-items: center;
   inline-size: var(--map);
+  margin-block: auto;
 }
 
 .map > * {
@@ -60,11 +74,12 @@
   transition: scale 150ms;
 }
 
-/* The dot is smaller than a fingertip, so let taps around it count too. */
+/* A ring, so that nobody has to tell pink from grey. It lets taps around the dot count too. */
 .active::after {
   position: absolute;
-  inset: -0.75rem;
-  border-radius: 50%;
+  inset: -0.3rem;
+  border: 2.5px solid var(--ink);
+  border-radius: 48% 52% 50% 50% / 52% 49% 51% 48%;
   content: '';
 }
 
@@ -78,18 +93,27 @@
   }
 }
 
-@container screen (aspect-ratio > 1.2) {
+/* A phone on its side: the map on the left, everything else beside it. */
+@container screen (aspect-ratio > 1.2) and (width >= 30rem) {
   .layout {
-    --arm: min(100cqi - var(--map) - 2rem, (100cqb - 9.5rem) * 2.3);
+    --arm: min(100cqi - var(--map) - 2rem, (100cqb - 11rem) * 2.3);
     --map: min(100cqb - var(--screen-top) - 1rem, 100cqi - 20rem);
 
-    grid-template: 'map title' 1fr 'map goal' auto 'map arm' 1fr / auto 1fr;
-    column-gap: 1rem;
-    padding-inline: max(1rem, env(safe-area-inset-left)) env(safe-area-inset-right);
+    justify-content: safe center;
+    padding-inline: calc(max(1rem, env(safe-area-inset-left)) + var(--map) + 1rem)
+      env(safe-area-inset-right);
   }
 
-  .title {
-    align-self: end;
+  .map {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: max(1rem, env(safe-area-inset-left));
+    align-content: center;
+    margin-block: auto;
+  }
+
+  .goal {
+    inline-size: min(100%, 21rem);
   }
 }
 
@@ -99,7 +123,7 @@
     font-size: 1.5rem;
   }
 
-  .next {
+  .next button {
     font-size: 1.375rem;
   }
 }

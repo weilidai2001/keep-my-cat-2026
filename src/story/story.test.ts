@@ -93,6 +93,18 @@ describe('the story', () => {
     expect(new Set(endings.map(({ route }) => route.join())).size).toBe(17);
   });
 
+  it('can always be won after losing, by changing the last choice', () => {
+    const lost = endings.filter(({ ending }) => ending === 'lost');
+    expect(lost).toHaveLength(5);
+    for (const { route } of lost) {
+      const state: State = { screen: 'scene', sceneId: 'lost', visited: route };
+      const again = rules.reduce(state, { type: 'rechoose' });
+      expect(story.scenes[again.sceneId].choices).toBeDefined();
+      const best = rules.balanceOf(again) + rules.bestEarningsFrom(again.sceneId);
+      expect(best).toBeGreaterThanOrEqual(story.goal);
+    }
+  });
+
   it.each([
     ['billy-grandma', 'billy-refuse'],
     ['bike-ride-plan', 'bike-ride-refuse'],

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Game } from '../game';
-import type { Reader } from '../ui/read-aloud';
+import { canRead, setReading, useIsReading } from '../ui/read-aloud';
 import { setStill, useStill } from '../ui/stillness';
 import styles from './Toolbar.module.css';
 
@@ -31,25 +31,31 @@ function Tool({ icon, onClick, children }: ToolProps) {
 }
 
 /** The ways out, and the settings a player may want at any moment. */
-export function Toolbar({ game, reader }: { readonly game: Game; readonly reader: Reader }) {
+export function Toolbar({ game }: { readonly game: Game }) {
   const still = useStill();
+  const isReading = useIsReading();
+  const isInside = game.page !== null || game.state.screen !== 'title';
 
   return (
-    <nav className={styles.bar} aria-label="Game">
-      <Tool icon="back" onClick={game.back}>
-        Back
-      </Tool>
-      {reader.canRead && !game.isAbout && (
-        <Tool icon={reader.isReading ? 'quiet' : 'read'} onClick={reader.toggle}>
-          {reader.isReading ? 'Stop reading' : 'Read aloud'}
+    <nav className={`${styles.bar} ${isInside ? '' : styles.outside}`} aria-label="Game">
+      {isInside && (
+        <Tool icon="back" onClick={game.back}>
+          Back
+        </Tool>
+      )}
+      {canRead() && game.page !== 'about' && (
+        <Tool icon={isReading ? 'quiet' : 'read'} onClick={() => setReading(!isReading)}>
+          {isReading ? 'Stop reading' : 'Read aloud'}
         </Tool>
       )}
       <Tool icon={still ? 'move' : 'stop'} onClick={() => setStill(!still)}>
         {still ? 'Start motion' : 'Stop motion'}
       </Tool>
-      <Tool icon="home" onClick={game.goHome}>
-        Home
-      </Tool>
+      {isInside && (
+        <Tool icon="home" onClick={game.goHome}>
+          Home
+        </Tool>
+      )}
     </nav>
   );
 }

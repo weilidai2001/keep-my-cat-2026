@@ -50,14 +50,6 @@ export function saveGame(state: State): void {
   }
 }
 
-export function clearGame(): void {
-  try {
-    localStorage.removeItem(KEY);
-  } catch {
-    // Nothing was saved, then.
-  }
-}
-
 export function loadFound(): readonly SceneId[] {
   try {
     const found: unknown = JSON.parse(localStorage.getItem(FOUND_KEY) ?? '[]');

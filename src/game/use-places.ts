@@ -2,16 +2,20 @@ import { useCallback, useEffect, useState } from 'react';
 import { rules, type State } from './rules';
 import { isState } from './saved-game';
 
-/** What is on show: the game, or the About page on top of it. */
+/** The pages that can lie on top of the game: about the story, and the outcomes found so far. */
+export type Page = 'about' | 'found';
+
+/** What is on show: the game, or a page on top of it. */
 export interface Place {
   readonly state: State;
-  readonly isAbout: boolean;
+  readonly page: Page | null;
 }
 
-// The About page has an address of its own, so that people can link to it.
-const ABOUT = '#about';
+// Each page has an address of its own, so that people can link to it.
+const PAGES: readonly Page[] = ['about', 'found'];
 
-const isAboutAddress = () => window.location.hash === ABOUT;
+const pageInAddress = (): Page | null =>
+  PAGES.find((page) => window.location.hash === `#${page}`) ?? null;
 
 const isSame = (one: Place, other: Place) => JSON.stringify(one) === JSON.stringify(other);
 
@@ -21,9 +25,9 @@ function historyEntry(): { state?: unknown; previous?: Place } {
   return typeof entry === 'object' && entry !== null ? entry : {};
 }
 
-function address({ isAbout }: Place): string {
+function address({ page }: Place): string {
   const { pathname, search } = window.location;
-  return `${pathname}${search}${isAbout ? ABOUT : ''}`;
+  return `${pathname}${search}${page ? `#${page}` : ''}`;
 }
 
 /**
@@ -33,14 +37,14 @@ function address({ isAbout }: Place): string {
 export function usePlaces() {
   const [place, setPlace] = useState<Place>(() => ({
     state: rules.newGame,
-    isAbout: isAboutAddress(),
+    page: pageInAddress(),
   }));
 
   useEffect(() => {
     window.history.replaceState({ state: rules.newGame }, '');
     const follow = () => {
       const { state } = historyEntry();
-      setPlace({ state: isState(state) ? state : rules.newGame, isAbout: isAboutAddress() });
+      setPlace({ state: isState(state) ? state : rules.newGame, page: pageInAddress() });
     };
     window.addEventListener('popstate', follow);
     return () => window.removeEventListener('popstate', follow);

@@ -1,7 +1,7 @@
 .arm {
   position: relative;
-  grid-area: arm;
-  justify-self: start;
+  flex: none;
+  align-self: flex-start;
   inline-size: var(--arm);
   container-type: inline-size;
 }

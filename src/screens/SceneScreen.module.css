@@ -7,10 +7,30 @@
   color: var(--ink-soft);
 }
 
+/* How the game ended. */
+.words > h2 {
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+
 .words > .earned,
 .words > .nothing {
   margin-block-start: 0.25rem;
   font-size: 1.5rem;
+}
+
+.words > .nothing {
+  font-size: 1.25rem;
+}
+
+.words > .balance {
+  margin-block: 0;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+.words > .balance + p {
+  margin-block-start: 0.25rem;
 }
 
 .earned {
@@ -42,5 +62,13 @@
 @container screen (aspect-ratio > 1.2) {
   .lesson {
     max-inline-size: 28rem;
+  }
+}
+
+@container screen (aspect-ratio > 1.2) and (height < 24rem) {
+  .lesson {
+    max-inline-size: 32rem;
+    padding: 0.375rem 1rem 0.5rem;
+    line-height: 1.2;
   }
 }

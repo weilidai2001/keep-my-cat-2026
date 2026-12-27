@@ -3,31 +3,42 @@ import type { Game } from '../game';
 import { story, type SceneId } from '../story';
 import type { Scene } from '../story/types';
 import { Button } from '../ui/Button';
-import { money } from '../ui/money';
 import { explainEnding } from './ending';
 import { ScenePicture } from './ScenePicture';
 import styles from './SceneScreen.module.css';
 import { Screen } from './Screen';
+import { moneyEarned, moneySoFar } from './words';
 
 interface Exit {
   readonly text: string;
-  readonly to?: SceneId;
+  readonly go: () => void;
   readonly quiet?: boolean;
 }
 
 /** The buttons under a scene, the main one first. */
-function exitsFrom(scene: Scene<SceneId>): readonly Exit[] {
-  if (scene.choices) return scene.choices;
-  if (scene.next === undefined) return [{ text: 'Continue' }];
-  const next: Exit = { text: scene.nextText ?? 'Continue', to: scene.next };
-  return scene.skip ? [next, { ...scene.skip, quiet: true }] : [next];
+function exitsFrom(scene: Scene<SceneId>, game: Game): readonly Exit[] {
+  const { sceneId } = game.state;
+  const onwards = (text: string, to?: SceneId): Exit => ({ text, go: () => game.leave(to) });
+
+  if (sceneId === story.won) return [onwards('See what you found')];
+  if (sceneId === story.lost)
+    return [
+      { text: 'Change my last choice', go: game.rechoose },
+      { ...onwards('See what you found'), quiet: true },
+    ];
+  if (scene.choices) return scene.choices.map(({ text, to }) => onwards(text, to));
+  if (scene.next === undefined) return [onwards('Continue')];
+  const next = onwards(scene.nextText ?? 'Continue', scene.next);
+  return scene.skip ? [next, { ...onwards(scene.skip.text, scene.skip.to), quiet: true }] : [next];
 }
 
 export function SceneScreen({ game }: { readonly game: Game }) {
   const { sceneId } = game.state;
   const scene = story.scenes[sceneId];
-  const exits = exitsFrom(scene);
+  const exits = exitsFrom(scene, game);
   const ending = explainEnding(game.state);
+  // Where there is only one way on, the picture itself can be tapped or swiped away.
+  const hasChoice = scene.choices !== undefined || sceneId === story.lost;
 
   return (
     <Screen
@@ -35,7 +46,8 @@ export function SceneScreen({ game }: { readonly game: Game }) {
       top={
         // A new element for every scene, so that a browser translating the page cannot mix them up.
         <div key={sceneId} className={styles.words}>
-          {scene.text && <p>{scene.text}</p>}
+          {scene.choices && <p className={styles.balance}>{moneySoFar(game.balance)}</p>}
+          {scene.text && (ending ? <h2>{scene.text}</h2> : <p>{scene.text}</p>)}
           {scene.caption?.map((line) => (
             <p key={line} className={styles.caption}>
               {line}
@@ -49,8 +61,11 @@ export function SceneScreen({ game }: { readonly game: Game }) {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ type: 'spring', stiffness: 420, damping: 14, delay: 0.5 }}
             >
-              {`+${money(scene.reward)}`}
+              {moneyEarned(scene.reward)}
             </motion.p>
+          )}
+          {scene.reward !== undefined && (
+            <p className={styles.balance}>{moneySoFar(game.balance)}</p>
           )}
         </div>
       }
@@ -60,27 +75,24 @@ export function SceneScreen({ game }: { readonly game: Game }) {
           picture={scene.picture}
           entrance={scene.entrance}
           hint={sceneId === story.start}
-          // Where there is only one way on, the picture itself can be tapped or swiped away.
-          {...(!scene.choices && { onAdvance: () => game.leave(scene.next) })}
+          {...(!hasChoice && { onAdvance: () => game.leave(scene.next) })}
         />
       }
-      controls={
-        <>
-          {scene.lesson && (
-            <p key={sceneId} className={styles.lesson}>
-              <span>In 2037</span>
-              {scene.lesson}
-            </p>
-          )}
-          {exits.map(({ text, to, quiet }, index) => (
-            // By position, so the focus stays on the main button from one scene to the next.
-            // oxlint-disable-next-line react/no-array-index-key
-            <Button key={index} onClick={() => game.leave(to)} quiet={quiet ?? false}>
-              {text}
-            </Button>
-          ))}
-        </>
+      note={
+        scene.lesson && (
+          <p key={sceneId} className={styles.lesson}>
+            <span>In 2037</span>
+            {scene.lesson}
+          </p>
+        )
       }
+      controls={exits.map(({ text, go, quiet }, index) => (
+        // By position, so the focus stays on the main button from one scene to the next.
+        // oxlint-disable-next-line react/no-array-index-key
+        <Button key={index} onClick={go} quiet={quiet ?? false}>
+          {text}
+        </Button>
+      ))}
     />
   );
 }
