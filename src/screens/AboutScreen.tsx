@@ -52,8 +52,9 @@ export function AboutScreen({ game }: { readonly game: Game }) {
         <h3>Good to know</h3>
         <p>
           The story contains some adult humour: a man dances on a pole in his pants, and pours tea
-          in a maid’s outfit. You can have the story read aloud, or stop the pictures from moving,
-          with the buttons at the top. Your game is saved on your own device only.
+          in a maid’s outfit. The buttons at the top read the story aloud, show the words in the
+          pictures as subtitles, or stop the pictures from moving. Your game is saved on your own
+          device only.
         </p>
         <Button onClick={game.back}>
           {game.state.screen === 'title' ? 'Back to the start' : 'Back to the story'}

@@ -13,6 +13,8 @@ interface ScenePictureProps {
   readonly entrance: Entrance;
   /** Called when the player taps the picture or swipes it away. Left out when there is a choice. */
   readonly onAdvance?: () => void;
+  /** Called when there is no picture to see. */
+  readonly onMissing: () => void;
   /** After a while, show that the picture can be swiped. */
   readonly hint: boolean;
 }
@@ -30,7 +32,7 @@ export function ScenePicture({ id, hint, ...card }: ScenePictureProps) {
 
 const isSwipeLeft = ({ offset, velocity }: PanInfo) => offset.x < -80 || velocity.x < -400;
 
-function Card({ picture, entrance, onAdvance }: Omit<ScenePictureProps, 'id' | 'hint'>) {
+function Card({ picture, entrance, onAdvance, onMissing }: Omit<ScenePictureProps, 'id' | 'hint'>) {
   const src = useFreshPicture(fileFor(picture));
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasFailed, setHasFailed] = useState(false);
@@ -55,7 +57,10 @@ function Card({ picture, entrance, onAdvance }: Omit<ScenePictureProps, 'id' | '
       draggable={false}
       // Wait for the picture, so the entrance is not over before there is anything to see.
       onLoad={() => setIsLoaded(true)}
-      onError={() => setHasFailed(true)}
+      onError={() => {
+        setHasFailed(true);
+        onMissing();
+      }}
       custom={entrance}
       variants={entranceVariants(entrance)}
       initial="hidden"

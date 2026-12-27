@@ -17,6 +17,9 @@ async function pressAll(...names: (string | RegExp)[]) {
 
 const NEXT_MISSION = /^Next: /;
 
+const GREETING = 'Officer: “Good morning, sir. I am here to take away your cat.”';
+const goToOfficer = () => pressAll('Start', 'Continue', 'Continue', 'Continue');
+
 const giantCat = async () => (await screen.findByAltText(/^A giant cat/)).getAttribute('src');
 
 /** The browser's own back button. */
@@ -86,10 +89,10 @@ describe('playing the game', () => {
     render(<App />);
     await pressAll('Start', 'Continue');
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
-    expect(screen.getByText(/^In 2037, work is no longer necessary/)).toBeInTheDocument();
+    expect(await screen.findByAltText(/playing video games/)).toBeInTheDocument();
 
     await press('Continue');
-    expect(screen.getByText('One day: knock, knock!')).toBeInTheDocument();
+    expect(await screen.findByAltText(/while a robot hoovers/)).toBeInTheDocument();
   });
 
   it('takes the first press, however soon after the page opens', async () => {
@@ -201,7 +204,7 @@ describe('finding the way', () => {
   it('follows the back button of the browser', async () => {
     render(<App />);
     await pressAll('Start', 'Continue');
-    expect(screen.getByText(/^In 2037, work is no longer necessary/)).toBeInTheDocument();
+    expect(await screen.findByAltText(/playing video games/)).toBeInTheDocument();
     await pressBrowserBack();
     expect(screen.getByText('Welcome to London in the year 2037.')).toBeInTheDocument();
     await pressBrowserBack();
@@ -241,6 +244,61 @@ describe('finding the way', () => {
     expect(screen.getByRole('heading', { name: 'About Keep My Cat' })).toBeInTheDocument();
     await press('Back');
     expect(screen.getByRole('button', { name: 'Start' })).toBeInTheDocument();
+  });
+});
+
+describe('the words drawn in a picture', () => {
+  it('are not repeated, until the player asks for subtitles, which is remembered', async () => {
+    const { unmount } = render(<App />);
+    await goToOfficer();
+    expect(screen.queryByText(GREETING)).not.toBeInTheDocument();
+    await press('Show subtitles');
+    expect(screen.getByText(GREETING)).toBeInTheDocument();
+    unmount();
+
+    render(<App />);
+    await press('Continue');
+    expect(screen.getByText(GREETING)).toBeInTheDocument();
+    await press('Hide subtitles');
+    expect(screen.queryByText(GREETING)).not.toBeInTheDocument();
+  });
+
+  it('always reach a screen reader', async () => {
+    const { container } = render(<App />);
+    await goToOfficer();
+    expect(container.querySelector('[aria-live]')).toHaveTextContent(GREETING);
+  });
+
+  it('are typed out if the picture does not load, and only then', async () => {
+    render(<App />);
+    await goToOfficer();
+    fireEvent.error(await screen.findByAltText(/^An officer in uniform/));
+    expect(screen.getByText(GREETING)).toBeInTheDocument();
+    await press('Continue');
+    expect(screen.queryByText(/^You: “Wait a sec/)).not.toBeInTheDocument();
+  });
+
+  it('are typed out as soon as the browser translates the page', async () => {
+    render(<App />);
+    await goToOfficer();
+    document.documentElement.lang = 'fr';
+    expect(await screen.findByText(GREETING)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /subtitles$/ })).not.toBeInTheDocument();
+
+    document.documentElement.lang = 'en';
+    expect(await screen.findByRole('button', { name: 'Show subtitles' })).toBeInTheDocument();
+    expect(screen.queryByText(GREETING)).not.toBeInTheDocument();
+  });
+
+  it('are typed out for a player whose letters are too big for a drawing to keep up', async () => {
+    const { matchMedia } = window;
+    vi.stubGlobal('matchMedia', (query: string) =>
+      matchMedia(query.includes('20rem') ? '(min-width: 1px)' : query),
+    );
+    render(<App />);
+    await goToOfficer();
+    expect(screen.getByText(GREETING)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /subtitles$/ })).not.toBeInTheDocument();
   });
 });
 
@@ -307,7 +365,7 @@ describe('what the game says', () => {
     fireEvent.error(screen.getByAltText(/^A street full of robots/));
     expect(screen.getByText('The picture did not load')).toBeInTheDocument();
     await press('Continue');
-    expect(screen.getByText(/^In 2037, work is no longer necessary/)).toBeInTheDocument();
+    expect(await screen.findByAltText(/playing video games/)).toBeInTheDocument();
   });
 
   it('tells a screen reader about every new scene, and never loses its place', async () => {

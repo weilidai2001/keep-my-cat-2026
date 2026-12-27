@@ -6,7 +6,7 @@
 
 .tool {
   display: flex;
-  flex: 1 1 0;
+  flex: 1 1 auto;
   flex-direction: column;
   gap: 0.125rem;
   align-items: center;

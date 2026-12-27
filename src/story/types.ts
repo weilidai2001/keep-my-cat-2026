@@ -19,8 +19,9 @@ export type Scene<Id extends string = string> = SceneRules<Id> & {
   /** What the narrator says. */
   readonly text?: string;
   /**
-   * The words drawn in the picture, one line per speaker. As real text they can be made bigger,
-   * translated by the browser, and read aloud.
+   * The words drawn in the picture, one line per speaker, for those who cannot use a drawing: as
+   * real text they can be made bigger, translated, and read aloud. Shown when the player asks for
+   * subtitles or needs them, so words that do not stay in the picture belong in `text` instead.
    */
   readonly caption?: readonly string[];
   /** What this outcome says about work in 2037. Scenes with a lesson appear on the journey page. */

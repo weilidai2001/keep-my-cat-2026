@@ -32,7 +32,7 @@ It was made in 2017 as the graduation project for a Master of Arts in Illustrati
 
 - **Going back.** The game has Back and Home buttons, the browser's own back button works too, and a choice can be undone. A lost game can still be won by changing the last choice.
 - **Knowing what to do.** The map shows how much money you have, how much you need, and a button for the next mission. The money is there while you choose, too. When you lose, the game says why.
-- **Reading.** The words drawn in the pictures are also there as real text, in plain English. They can be made bigger, translated by the browser, or read aloud, and a few spelling mistakes in the drawings are gone.
+- **Reading.** The words drawn in the pictures can be shown as subtitles, in plain English. That happens by itself when a drawing is no help: when the page is translated, the letters are made much bigger, or a picture does not load. The story can be read aloud, too.
 - **Any screen, any hand.** The buttons stay in view on a phone held sideways, with large letters, or zoomed in. The next stop on the map does not depend on its colour, and a double tap counts as one.
 - **Playing again.** The outcomes you have found are kept from one game to the next, with a page of their own. There are 20, and the missing ones say where to look.
 
@@ -107,7 +107,7 @@ The game is one small piece of state: the screen, the scene, and the scenes visi
 },
 ```
 
-`text` is the narrator, and `caption` repeats what is written in the drawing itself, one line for each speaker. Every scene needs at least one of the two, because words in a drawing cannot be read aloud, translated or made bigger.
+`text` is the narrator, and `caption` repeats what is written in the drawing itself, one line for each speaker, for the subtitles. Words that do not stay in the picture belong in `text`. Every scene needs at least one of the two, because words in a drawing cannot be read aloud, translated or made bigger.
 
 A scene has either `choices`, or a `next` scene. The outcome of a choice also has a `reward`, which can be 0, and a `lesson`, which is shown with it and on the journey page. An outcome with no `next` is the last one of its branch.
 

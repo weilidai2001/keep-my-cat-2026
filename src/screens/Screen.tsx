@@ -9,16 +9,16 @@ interface ScreenProps {
   readonly note?: ReactNode;
   /** The buttons. They stay in view, however much there is to read. */
   readonly controls: ReactNode;
-  /** Where space is short, make the picture smaller, because there is a lot to read. */
-  readonly isWordy?: boolean;
+  /** How much there is to read. Where space is short, that decides the size of the picture. */
+  readonly toRead?: 'little' | 'some' | 'much';
 }
 
 /** The layout most screens share: words, a square picture, and buttons in reach of a thumb. */
-export function Screen({ top, picture, note, controls, isWordy = false }: ScreenProps) {
+export function Screen({ top, picture, note, controls, toRead = 'some' }: ScreenProps) {
   return (
     <div className={styles.layout}>
       <div className={styles.top}>{top}</div>
-      <div className={`${styles.picture} ${isWordy ? styles.small : ''}`}>{picture}</div>
+      <div className={`${styles.picture} ${styles[toRead]}`}>{picture}</div>
       {note && <div className={styles.note}>{note}</div>}
       <div className={styles.controls}>{controls}</div>
     </div>
