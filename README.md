@@ -6,7 +6,7 @@ London, 2037. Robots do the work, everyone gets a basic income, and cats are tax
 
 It is an interactive story about what jobs might look like in the future. Pick your way through the missions, and see what each choice says about work in 2037. It runs in any browser, on a phone or a bigger screen.
 
-It began as a graduation project for a Master of Arts in Illustration, produced in 2015. The game has an [About page](https://weilidai2001.github.io/keep-my-cat-2026/#about) that tells more.
+It was made in 2017 as the graduation project for a Master of Arts in Illustration, and [the first web version](https://github.com/weilidai2001/keep-my-cat) was the project itself. The game has an [About page](https://weilidai2001.github.io/keep-my-cat-2026/#about) that tells more.
 
 ## Before and after
 

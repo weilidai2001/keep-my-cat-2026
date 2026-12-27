@@ -185,6 +185,7 @@ describe('finding the way', () => {
     expect(window.location.hash).toBe('#about');
     expect(screen.getByRole('heading', { name: 'About Keep My Cat' })).toBeInTheDocument();
     expect(screen.getByText('Master of Arts in Illustration')).toBeInTheDocument();
+    expect(screen.getByRole('main')).toHaveTextContent(/made in 2017 as the graduation project/);
 
     await press('Back to the start');
     await screen.findByRole('button', { name: 'About this story' });

@@ -27,7 +27,7 @@ export function TitleScreen({ game }: { readonly game: Game }) {
         isWordy
         top={
           <>
-            <p>An illustrated story from 2015 about life in 2037</p>
+            <p>An illustrated story from 2017 about life in 2037</p>
             <p className={styles.note}>Contains some adult humour</p>
           </>
         }
