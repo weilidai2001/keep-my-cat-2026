@@ -25,12 +25,20 @@
   flex: none;
   align-self: center;
   /* As wide as the screen, unless that leaves too little room for the words and the buttons. */
-  inline-size: clamp(10rem, 100cqb - 17.5rem, 100cqi);
+  inline-size: clamp(10rem, 100cqb - var(--room), 100cqi);
   aspect-ratio: 1;
 }
 
-.small {
-  inline-size: clamp(10rem, 100cqb - 21.5rem, 100cqi);
+.little {
+  --room: 11.5rem;
+}
+
+.some {
+  --room: 17.5rem;
+}
+
+.much {
+  --room: 21.5rem;
 }
 
 .picture > img {

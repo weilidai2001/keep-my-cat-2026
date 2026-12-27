@@ -11,7 +11,8 @@ export const intro = {
       'A street full of robots, drones and cameras. A news stand reads: Cat prices rise again.',
     ),
     entrance: 'slide',
-    caption: ['Welcome to London in the year 2037.'],
+    // These words are drawn too, but they fade away, and a picture that stands still never has them.
+    text: 'Welcome to London in the year 2037.',
     next: 'intro-2',
     skip,
   },

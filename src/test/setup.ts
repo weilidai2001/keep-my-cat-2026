@@ -6,6 +6,9 @@ import { afterEach } from 'vitest';
 // Animations jump straight to their end, so a test never has to wait for one.
 MotionGlobalConfig.skipAnimations = true;
 
+// As in index.html.
+document.documentElement.lang = 'en';
+
 afterEach(() => {
   cleanup();
   localStorage.clear();

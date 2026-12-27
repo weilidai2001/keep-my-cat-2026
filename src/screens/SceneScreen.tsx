@@ -1,8 +1,10 @@
 import { motion } from 'motion/react';
+import { useState } from 'react';
 import type { Game } from '../game';
 import { story, type SceneId } from '../story';
 import type { Scene } from '../story/types';
 import { Button } from '../ui/Button';
+import { useSubtitles } from '../ui/subtitles';
 import { explainEnding } from './ending';
 import { ScenePicture } from './ScenePicture';
 import styles from './SceneScreen.module.css';
@@ -40,19 +42,26 @@ export function SceneScreen({ game }: { readonly game: Game }) {
   // Where there is only one way on, the picture itself can be tapped or swiped away.
   const hasChoice = scene.choices !== undefined || sceneId === story.lost;
 
+  // The words in the picture can be read there, unless the picture is missing.
+  const [missing, setMissing] = useState<SceneId>();
+  const isTyped = useSubtitles() || missing === sceneId;
+  // With subtitles, pictures stay the same size, even where a scene has few words.
+  const isShort = !isTyped && !ending && !(scene.text && scene.choices);
+
   return (
     <Screen
-      isWordy={scene.lesson !== undefined}
+      toRead={scene.lesson ? 'much' : isShort ? 'little' : 'some'}
       top={
         // A new element for every scene, so that a browser translating the page cannot mix them up.
         <div key={sceneId} className={styles.words}>
           {scene.choices && <p className={styles.balance}>{moneySoFar(game.balance)}</p>}
           {scene.text && (ending ? <h2>{scene.text}</h2> : <p>{scene.text}</p>)}
-          {scene.caption?.map((line) => (
-            <p key={line} className={styles.caption}>
-              {line}
-            </p>
-          ))}
+          {isTyped &&
+            scene.caption?.map((line) => (
+              <p key={line} className={styles.caption}>
+                {line}
+              </p>
+            ))}
           {ending && <p>{ending}</p>}
           {scene.reward !== undefined && (
             <motion.p
@@ -75,6 +84,7 @@ export function SceneScreen({ game }: { readonly game: Game }) {
           picture={scene.picture}
           entrance={scene.entrance}
           hint={sceneId === story.start}
+          onMissing={() => setMissing(sceneId)}
           {...(!hasChoice && { onAdvance: () => game.leave(scene.next) })}
         />
       }

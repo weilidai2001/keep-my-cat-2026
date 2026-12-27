@@ -24,7 +24,7 @@ export function TitleScreen({ game }: { readonly game: Game }) {
   return (
     <>
       <Screen
-        isWordy
+        toRead="much"
         top={
           <>
             <p>{TAGLINE}</p>
