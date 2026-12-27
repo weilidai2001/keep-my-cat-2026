@@ -10,10 +10,10 @@ export const nomad = {
       'A stern businessman with a robot behind him says: Show me what you’ve got.',
     ),
     entrance: 'jackInTheBox',
-    text: 'You met a successful businessman.',
+    text: 'You meet a successful businessman.',
     choices: [
       { text: 'Apply to be his accountant', to: 'businessman-accountant' },
-      { text: 'Show him your sexy moves', to: 'businessman-dance' },
+      { text: 'Show him your dance moves', to: 'businessman-dance' },
     ],
   },
   'businessman-accountant': {
@@ -24,7 +24,7 @@ export const nomad = {
     entrance: 'jackInTheBox',
     text: 'He prefers AI.',
     reward: 0,
-    lesson: 'Accountancy is one of the professions very likely to be taken by AI in 2037.',
+    lesson: 'Accounting is one of the jobs that AI is most likely to take.',
     next: 'maid-cafe',
   },
   'businessman-dance': {
@@ -35,7 +35,7 @@ export const nomad = {
     entrance: 'jackInTheBox',
     text: 'He likes it.',
     reward: 2000,
-    lesson: 'The entertainment industry will still need human workers in the future.',
+    lesson: 'Entertainment will still need human workers.',
     next: 'maid-cafe',
   },
   'maid-cafe': {
@@ -46,8 +46,8 @@ export const nomad = {
     entrance: 'jackInTheBox',
     text: 'A maid café just opened.',
     choices: [
-      { text: 'I don’t mind waiting tables', to: 'maid-cafe-waiter' },
-      { text: 'Sell yourself as a manager', to: 'maid-cafe-manager' },
+      { text: 'Offer to be a waiter', to: 'maid-cafe-waiter' },
+      { text: 'Offer to be the manager', to: 'maid-cafe-manager' },
     ],
   },
   'maid-cafe-waiter': {
@@ -59,7 +59,7 @@ export const nomad = {
     text: 'That was embarrassing but worth it!',
     reward: 2000,
     lesson:
-      'After 20 years, you may no longer see human staff in fast food restaurants. But places like the maid café will still hire waitresses because the dining experience is as important as the food served.',
+      'There may be no human staff left in fast food restaurants. But places like the maid café will still hire people, because the experience matters as much as the food.',
     next: 'nomad-kids',
   },
   'maid-cafe-manager': {
@@ -68,10 +68,9 @@ export const nomad = {
       'You bring a business plan to the waitress, but a smiling tablet already runs the café. It says: Sorry.',
     ),
     entrance: 'jackInTheBox',
-    text: 'Sorry, the place is managed perfectly by algorithms!',
+    text: 'Sorry, a computer already manages this place perfectly!',
     reward: 0,
-    lesson:
-      'Artificial intelligence is capable of taking over management tasks in certain working environments.',
+    lesson: 'Artificial intelligence (AI) can take over some of the work that managers do.',
     next: 'nomad-kids',
   },
   'nomad-kids': {
@@ -103,42 +102,43 @@ export const nomad = {
       'You sit on the floor while a robot projects a lesson: Philosophy, advanced level. The cat knocks over a mug.',
     ),
     entrance: 'jackInTheBox',
-    text: 'One step closer to becoming the smartest guy…',
+    text: 'You are one step closer to being the smartest person in the room…',
     reward: 0,
     lesson: NO_CONTRIBUTION,
     next: 'billy',
   },
   billy: {
-    picture: picture(
-      'billy-1',
-      'A curly-haired boy holding your cat asks: Sir, are you going back to the UK?',
-    ),
+    picture: picture('billy-1', 'A curly-haired boy stands in front of you, holding your cat.'),
     entrance: 'slide',
-    text: 'A kid is looking for an adult to bring him back to the UK.',
+    text: 'This is Billy. His parents are looking for someone to take him to his grandma in the UK.',
+    caption: ['Billy: “Sir, are you going back to the UK?”'],
     next: 'billy-money',
   },
   'billy-money': {
-    picture: picture(
-      'billy-2',
-      'You say: I will go back once I’ve earned enough money. The boy says: Please take my money, sir. Can I go to the UK with you? I want to visit my grandma whom I’ve never met.',
-    ),
+    picture: picture('billy-2', 'You think about it. Billy holds out some money.'),
     entrance: 'slide',
+    caption: [
+      'You: “I will go back once I’ve earned enough money.”',
+      'Billy: “Please take my money, sir. Can I go to the UK with you? I want to visit my grandma, whom I’ve never met.”',
+    ],
     next: 'billy-grandma',
   },
   'billy-grandma': {
     picture: picture(
       'billy-3',
-      'The boy imagines his grandma holding up a sign that says Billy. She will pick me up at the airport.',
+      'Billy imagines his grandma, holding up a sign with his name and two hearts.',
     ),
     entrance: 'slide',
+    caption: ['Billy: “She will pick me up at the airport.”'],
     choices: [
-      { text: 'Love to help', to: 'billy-help' },
-      { text: 'Say no', to: 'billy-refuse' },
+      { text: 'Yes, I’d love to help', to: 'billy-help' },
+      { text: 'No, sorry', to: 'billy-refuse' },
     ],
   },
   'billy-refuse': {
-    picture: picture('billy-refuse', 'Don’t be an *rse… Go back and choose again.'),
+    picture: picture('billy-refuse', 'Only the words, on an empty page.'),
     entrance: 'slide',
+    caption: ['Don’t be mean… Go back and choose again.'],
     next: 'billy-grandma',
   },
   'billy-help': {
@@ -150,6 +150,6 @@ export const nomad = {
     text: 'Everyone is happy now.',
     reward: 2000,
     lesson:
-      'This boy is a second generation British expatriate, a child of digital nomads. Perhaps children like him would be quite common after 20 years.',
+      'Billy is British, but he has never lived in the UK, because his parents are digital nomads. There may be many more children like him.',
   },
 } as const satisfies Chapter;

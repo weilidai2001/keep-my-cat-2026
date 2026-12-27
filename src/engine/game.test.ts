@@ -123,6 +123,39 @@ describe('the game rules', () => {
     expect(rules.reduce(saved, { type: 'quit' })).toEqual(rules.newGame);
   });
 
+  it('goes back one step at a time, all the way to the title screen', () => {
+    const steps = [
+      { type: 'start' },
+      { type: 'leave', to: 'work' },
+      { type: 'openMission' },
+      { type: 'leave', to: 'work-yes' },
+      { type: 'leave', to: 'sing' },
+      { type: 'openMission' },
+      { type: 'leave', to: 'sing-yes' },
+      { type: 'leave' },
+      { type: 'leave' },
+    ] as const satisfies GameAction<Id>[];
+    expect(play(...steps).screen).toBe('journey');
+
+    for (let count = steps.length; count > 0; count -= 1) {
+      const before = play(...steps.slice(0, count - 1));
+      expect(rules.reduce(play(...steps.slice(0, count)), { type: 'back' })).toEqual(before);
+    }
+    expect(rules.reduce(rules.newGame, { type: 'back' })).toBe(rules.newGame);
+  });
+
+  it('takes the money back when a choice is undone', () => {
+    const paid = play(...toFirstMission, { type: 'leave', to: 'work-yes' });
+    const undone = rules.reduce(paid, { type: 'back' });
+    expect(undone.sceneId).toBe('work');
+    expect(rules.balanceOf(undone)).toBe(0);
+  });
+
+  it('knows how much can still be earned', () => {
+    expect(rules.bestEarningsFrom('hello')).toBe(100);
+    expect(rules.bestEarningsFrom('sing')).toBe(40);
+  });
+
   it('knows which scenes may come next', () => {
     expect(rules.upcomingFrom(rules.newGame)).toEqual(['hello']);
     expect(rules.upcomingFrom(play(...toFirstMission))).toEqual(['work-yes', 'work-no']);

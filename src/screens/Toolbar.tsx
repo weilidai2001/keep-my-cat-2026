@@ -1,0 +1,55 @@
+import type { ReactNode } from 'react';
+import type { Game } from '../game';
+import type { Reader } from '../ui/read-aloud';
+import { setStill, useStill } from '../ui/stillness';
+import styles from './Toolbar.module.css';
+
+const icons = {
+  back: 'M14.6 4.8 7.2 12l7.6 7.3',
+  read: 'M4 9.6v5l3.6.2 4.6 4V5.2L7.4 9.4 4 9.6ZM15.6 9c1.6 1.7 1.7 4.4.1 6.1M18.4 6.4c3 3 3.1 8.2.2 11.3',
+  quiet: 'M4 9.6v5l3.6.2 4.6 4V5.2L7.4 9.4 4 9.6ZM15.8 9.6l4.8 5M20.7 9.5l-5 5.2',
+  stop: 'M8.8 5.4 8.9 18.7M15.2 5.3l.1 13.3',
+  move: 'M7.6 4.9 18.8 12 7.7 19.2 7.6 4.9Z',
+  home: 'M3.8 11.7 12 4.6l8.3 7M6.3 10.6l.1 8.9 11.3-.1-.1-9M10.3 19.2l.1-5.2 3.3.1v5',
+};
+
+interface ToolProps {
+  readonly icon: keyof typeof icons;
+  readonly onClick: () => void;
+  readonly children: ReactNode;
+}
+
+function Tool({ icon, onClick, children }: ToolProps) {
+  return (
+    <button type="button" className={styles.tool} onClick={onClick}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d={icons[icon]} />
+      </svg>
+      <span>{children}</span>
+    </button>
+  );
+}
+
+/** The ways out, and the settings a player may want at any moment. */
+export function Toolbar({ game, reader }: { readonly game: Game; readonly reader: Reader }) {
+  const still = useStill();
+
+  return (
+    <nav className={styles.bar} aria-label="Game">
+      <Tool icon="back" onClick={game.back}>
+        Back
+      </Tool>
+      {reader.canRead && !game.isAbout && (
+        <Tool icon={reader.isReading ? 'quiet' : 'read'} onClick={reader.toggle}>
+          {reader.isReading ? 'Stop reading' : 'Read aloud'}
+        </Tool>
+      )}
+      <Tool icon={still ? 'move' : 'stop'} onClick={() => setStill(!still)}>
+        {still ? 'Start motion' : 'Stop motion'}
+      </Tool>
+      <Tool icon="home" onClick={game.goHome}>
+        Home
+      </Tool>
+    </nav>
+  );
+}

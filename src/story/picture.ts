@@ -12,7 +12,7 @@ export function picture(name: string, alt: string): Picture {
   if (!src) throw new Error(`There is no picture called "${name}" in story/art.`);
   return {
     src,
-    moving: files[`./art/${name}.svg`],
+    moving: files[`./art/${name}.svg`] ?? files[`./art/${name}.moving.webp`],
     thumbnail: files[`./art/thumbnails/${name}.webp`] ?? src,
     alt,
   };

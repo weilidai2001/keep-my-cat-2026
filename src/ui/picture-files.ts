@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
 import type { Picture } from '../story/types';
+import { isStill } from './stillness';
 
 const files = new Map<string, Promise<Blob>>();
 
 /**
- * The file to show for a picture: the moving one, unless the player asked for less movement. An SVG
- * shown as an image is not told about that setting, so it cannot stand still by itself.
+ * The file to show for a picture: the moving one, unless the player asked for less movement. A
+ * picture shown as an image is not told about that setting, so it cannot stand still by itself.
  */
 export function fileFor({ src, moving }: Picture): string {
-  return moving && !matchMedia('(prefers-reduced-motion: reduce)').matches ? moving : src;
+  return moving && !isStill() ? moving : src;
 }
 
 async function download(src: string): Promise<Blob> {

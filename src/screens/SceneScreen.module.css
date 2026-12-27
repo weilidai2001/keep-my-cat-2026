@@ -1,5 +1,14 @@
-.earned,
-.nothing {
+.words > p + p {
+  margin-block-start: 0.375rem;
+}
+
+/* What is said in the picture, set apart from what the narrator says. */
+.caption {
+  color: var(--ink-soft);
+}
+
+.words > .earned,
+.words > .nothing {
   margin-block-start: 0.25rem;
   font-size: 1.5rem;
 }
@@ -10,4 +19,28 @@
 
 .nothing {
   color: var(--ink-soft);
+}
+
+.lesson {
+  max-inline-size: 24rem;
+  padding: 0.625rem 1rem 0.75rem;
+  text-align: center;
+  text-wrap: pretty;
+  background: var(--rose-pale);
+  border-radius: 14px 18px 12px 20px / 18px 12px 20px 14px;
+}
+
+.lesson > span {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* A phone on its side is short, but wide. */
+@container screen (aspect-ratio > 1.2) {
+  .lesson {
+    max-inline-size: 28rem;
+  }
 }

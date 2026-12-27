@@ -12,7 +12,7 @@
   grid-template-columns: repeat(4, 1fr);
   gap: 0.75rem;
   /* Five rows of thumbnails, and room for the button under them. */
-  inline-size: min(100%, (100cqb - 13rem) * 0.8);
+  inline-size: min(100%, (100cqb - 17rem) * 0.8);
   margin: 0 auto;
   padding: 0;
   list-style: none;
@@ -43,16 +43,46 @@
 
 .controls {
   display: grid;
-  gap: 1rem;
+  gap: 0.75rem;
   justify-items: center;
   padding-block-start: 1.25rem;
   text-align: center;
 }
 
 @container screen (aspect-ratio > 1.2) {
+  .layout {
+    grid-template-columns: 1fr 17rem;
+    align-items: center;
+    column-gap: 1.5rem;
+    padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+  }
+
+  /* Seven across and three down, or five by four where the screen is not that wide. */
   .stops {
     grid-template-columns: repeat(7, 1fr);
-    inline-size: min(100%, (100cqb - 10rem) * 2.3);
+    inline-size: min(100%, (100cqb - 2rem) * 2.3);
+  }
+
+  .controls {
+    padding: 0;
+  }
+}
+
+@container screen (aspect-ratio > 1.2) and (aspect-ratio < 2.1) {
+  .stops {
+    grid-template-columns: repeat(5, 1fr);
+    inline-size: min(100%, (100cqb - 2rem) * 1.2);
+  }
+}
+
+/* A big sheet of paper has room for bigger words. */
+@container screen (width >= 56rem) {
+  .layout {
+    grid-template-columns: 1fr 20rem;
+  }
+
+  .controls {
+    font-size: 1.25rem;
   }
 }
 

@@ -5,6 +5,13 @@
   overflow: clip visible;
 }
 
+@container screen (aspect-ratio > 1.2) {
+  /* Here the picture reaches the edges, and wobbling over them would flash a scrollbar. */
+  .frame {
+    overflow: clip;
+  }
+}
+
 .card,
 .live {
   position: absolute;
@@ -58,4 +65,8 @@
   .hint {
     display: none;
   }
+}
+
+:root[data-still] .hint {
+  display: none;
 }

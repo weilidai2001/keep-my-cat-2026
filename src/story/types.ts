@@ -5,18 +5,24 @@ export type Entrance = 'jackInTheBox' | 'slide' | 'zoom';
 
 export interface Picture {
   readonly src: string;
-  /** The same picture with parts that move, if there is one. Its first frame looks like `src`. */
+  /** The same picture, moving, if there is one. It ends, or can be stopped, looking like `src`. */
   readonly moving: string | undefined;
   /** A small copy, for the journey page. */
   readonly thumbnail: string;
-  /** What the picture shows, including any words drawn in it. */
+  /** What the picture shows. Words that matter to the story go in the scene's caption instead. */
   readonly alt: string;
 }
 
 export type Scene<Id extends string = string> = SceneRules<Id> & {
   readonly picture: Picture;
   readonly entrance: Entrance;
+  /** What the narrator says. */
   readonly text?: string;
+  /**
+   * The words drawn in the picture, one line per speaker. As real text they can be made bigger,
+   * translated by the browser, and read aloud.
+   */
+  readonly caption?: readonly string[];
   /** What this outcome says about work in 2037. Scenes with a lesson appear on the journey page. */
   readonly lesson?: string;
 };

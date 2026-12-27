@@ -7,8 +7,10 @@ import lockedDot from '../ui/art/mission-locked.webp';
 import mysteryMark from '../ui/art/mystery.webp';
 import pathDot from '../ui/art/path.webp';
 import title from '../ui/art/title.webp';
+import { money } from '../ui/money';
 import styles from './MapScreen.module.css';
 import { Watch } from './Watch';
+import { nextMission } from './words';
 
 const missions: Readonly<Record<string, MapMission>> = story.map.missions;
 const columns = Math.max(...story.map.rows.map((row) => row.length));
@@ -41,9 +43,16 @@ function Tile({ symbol, game }: { readonly symbol: string; readonly game: Game }
 }
 
 export function MapScreen({ game }: { readonly game: Game }) {
+  const progress = Math.min(1, game.balance / story.goal);
+
   return (
     <div className={styles.layout}>
       <img className={styles.title} src={title} alt="Keep my cat!" />
+      <div className={styles.goal}>
+        <p>{`You have ${money(game.balance)} of ${money(story.goal)}`}</p>
+        <div className={styles.progress} style={{ '--progress': progress }} />
+        <p className={styles.next}>{`Next: ${nextMission(game)?.title}. Tap the pink dot.`}</p>
+      </div>
       <div className={styles.map} style={{ '--columns': columns }}>
         {story.map.rows.map((row, y) =>
           [...row].map((symbol, x) => (

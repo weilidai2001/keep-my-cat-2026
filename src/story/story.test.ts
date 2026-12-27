@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { checkStory, createRules, type GameState } from '../engine';
 import { story, type SceneId } from './index';
+import type { Scene } from './types';
 
 const rules = createRules(story);
 type State = GameState<SceneId>;
@@ -108,6 +109,20 @@ describe('the story', () => {
       expect(picture.alt).not.toBe('');
     }
   });
+
+  it('says something in real text in every scene, not only in the drawing', () => {
+    const silent = Object.entries<Scene>(story.scenes).filter(
+      ([, scene]) => !scene.text && !scene.caption?.length,
+    );
+    expect(silent.map(([id]) => id)).toEqual([]);
+  });
+
+  it('has a lesson short enough to read after every choice', () => {
+    for (const { reward, lesson = '' } of Object.values<Scene>(story.scenes)) {
+      expect(lesson === '').toBe(reward === undefined);
+      expect(lesson.length).toBeLessThanOrEqual(170);
+    }
+  });
 });
 
 describe('the moving pictures', () => {
@@ -119,7 +134,15 @@ describe('the moving pictures', () => {
 
   it('are each used by a scene', () => {
     const used = Object.values(story.scenes).flatMap(({ picture }) => picture.moving ?? []);
-    expect(new Set(used).size).toBe(Object.keys(files).length);
+    const puppets = used.filter((file) => file.includes('.svg'));
+    expect(new Set(puppets).size).toBe(Object.keys(files).length);
+  });
+
+  it('have a still picture to stand in for them', () => {
+    for (const { picture } of Object.values(story.scenes)) {
+      expect(picture.src).not.toMatch(/\.moving\./);
+      expect(picture.moving).not.toBe(picture.src);
+    }
   });
 
   it.each(Object.entries(files))('%s holds everything it needs', (_name, svg) => {

@@ -24,7 +24,7 @@
 
 @media (width >= 600px) and (height >= 600px) {
   :root {
-    --screen-top: 2.75rem;
+    --screen-top: 1rem;
   }
 }
 
@@ -36,8 +36,21 @@
 
 body,
 p,
-h1 {
+h1,
+h2,
+h3 {
   margin: 0;
+}
+
+h2,
+h3 {
+  font-size: 1.25rem;
+  font-weight: inherit;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
 }
 
 body {
@@ -89,4 +102,13 @@ button:disabled {
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+/* The same, for a player who pressed "Stop motion". */
+:root[data-still] *,
+:root[data-still] *::before,
+:root[data-still] *::after {
+  transition-duration: 1ms !important;
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
 }
